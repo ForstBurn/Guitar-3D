@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbfe"/>
+      <stop offset=".5" stop-color="#eaf4f8"/>
+      <stop offset="1" stop-color="#f1ecff"/>
+    </linearGradient>
+    <radialGradient id="glowT" cx="86%" cy="12%" r="46%">
+      <stop offset="0" stop-color="#0ea5b7" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#0ea5b7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowV" cx="8%" cy="86%" r="48%">
+      <stop offset="0" stop-color="#7c5cf6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7c5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowG" cx="52%" cy="48%" r="38%">
+      <stop offset="0" stop-color="#e6c168" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#e6c168" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- acoustic guitar, line art (neck pointing up) -->
+    <g id="gt" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 240 C160 240 185 70 100 12 C62 -14 72 -62 96 -96 C132 -152 58 -176 0 -176 C-58 -176 -132 -152 -96 -96 C-72 -62 -62 -14 -100 12 C-185 70 -160 240 0 240 Z" stroke-width="4"/>
+      <path d="M0 222 C146 222 168 78 90 24 C50 -4 60 -56 84 -92 C116 -140 52 -158 0 -158 C-52 -158 -116 -140 -84 -92 C-60 -56 -50 -4 -90 24 C-168 78 -146 222 0 222 Z" stroke-width="1.6" opacity=".7"/>
+      <circle cx="0" cy="44" r="40" stroke-width="4"/>
+      <circle cx="0" cy="44" r="50" stroke-width="1.6"/>
+      <circle cx="0" cy="44" r="57" stroke-width="1.2" stroke-dasharray="3 6"/>
+      <rect x="-52" y="150" width="104" height="16" rx="6" stroke-width="3"/>
+      <path d="M-24 -170 L-22 -610 M24 -170 L22 -610" stroke-width="4"/>
+      <path d="M-22 -610 L-30 -700 Q-30 -730 0 -734 Q30 -730 30 -700 L22 -610 Z" stroke-width="4"/>
+      <circle cx="-44" cy="-692" r="8" stroke-width="2.4"/><circle cx="-44" cy="-668" r="8" stroke-width="2.4"/><circle cx="-44" cy="-644" r="8" stroke-width="2.4"/>
+      <circle cx="44" cy="-692" r="8" stroke-width="2.4"/><circle cx="44" cy="-668" r="8" stroke-width="2.4"/><circle cx="44" cy="-644" r="8" stroke-width="2.4"/>
+      <path d="M-23 -567H23M-23 -527H23M-23 -489H23M-23 -453H23M-23 -419H23M-23 -387H23M-23 -357H23M-23 -329H23M-23 -302H23M-23 -276H23M-23 -252H23M-23 -230H23" stroke-width="1.8"/>
+      <circle cx="0" cy="-508" r="4"/><circle cx="0" cy="-436" r="4"/><circle cx="0" cy="-372" r="4"/><circle cx="0" cy="-315" r="4"/>
+      <circle cx="-9" cy="-241" r="4"/><circle cx="9" cy="-241" r="4"/>
+      <path d="M-15 -610 L-40 158 M-9 -610 L-24 158 M-3 -610 L-8 158 M3 -610 L8 158 M9 -610 L24 158 M15 -610 L40 158" stroke-width="1.2"/>
+    </g>
+
+    <!-- music symbols -->
+    <g id="q"><ellipse rx="12" ry="8.5" transform="rotate(-24)" stroke="none"/><path d="M10.5 -4V-60" fill="none" stroke-width="3.2"/></g>
+    <g id="e"><ellipse rx="12" ry="8.5" transform="rotate(-24)" stroke="none"/><path d="M10.5 -4V-60" fill="none" stroke-width="3.2"/><path d="M10.5 -60C13 -44 34 -42 30 -18C27 -34 18 -38 10.5 -42Z" stroke="none"/></g>
+    <g id="b"><ellipse rx="12" ry="8.5" transform="rotate(-24)" stroke="none"/><ellipse cx="48" cy="-9" rx="12" ry="8.5" transform="rotate(-24 48 -9)" stroke="none"/><path d="M10.5 -4V-62M58.5 -13V-70" fill="none" stroke-width="3.2"/><path d="M10.5 -62L58.5 -70V-56L10.5 -48Z" stroke="none"/></g>
+    <g id="s"><path d="M-4 -22V22M5 -26V18M-11 -7L11 -12M-11 8L11 3" fill="none" stroke-width="2.6" stroke-linecap="round"/></g>
+
+    <!-- one wavy staff line -->
+    <path id="sp1" d="M-80 0C340 -70 780 70 1200 0S1800 -60 2000 -10"/>
+    <path id="sp2" d="M-80 0C320 60 760 -60 1160 6S1760 70 2000 0"/>
+  </defs>
+
+  <!-- base -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowT)"/>
+  <rect width="1920" height="1080" fill="url(#glowV)"/>
+  <rect width="1920" height="1080" fill="url(#glowG)"/>
+
+  <!-- soft bokeh -->
+  <g fill="#0ea5b7" opacity=".10"><circle cx="260" cy="300" r="70"/><circle cx="1130" cy="120" r="46"/><circle cx="1760" cy="470" r="90"/></g>
+  <g fill="#7c5cf6" opacity=".09"><circle cx="720" cy="720" r="86"/><circle cx="1500" cy="880" r="54"/><circle cx="90" cy="520" r="44"/></g>
+  <g fill="#c9972f" opacity=".10"><circle cx="980" cy="540" r="60"/><circle cx="1840" cy="190" r="38"/></g>
+
+  <!-- ripples around the sound hole of the right guitar -->
+  <g transform="translate(1560 560)" fill="none" stroke="#0ea5b7" stroke-width="1.4" opacity=".16">
+    <circle r="260"/><circle r="340"/><circle r="430" stroke-dasharray="4 10"/>
+  </g>
+
+  <!-- guitars -->
+  <use href="#gt" transform="translate(1570 590) rotate(16) scale(.8)" stroke="#0ea5b7" opacity=".42"/>
+  <use href="#gt" transform="translate(280 650) rotate(-23) scale(.62)" stroke="#7c5cf6" opacity=".34"/>
+
+  <!-- staff top -->
+  <g transform="translate(0 165)" stroke="#0ea5b7" fill="none" stroke-width="1.6" opacity=".42">
+    <use href="#sp1" y="0"/><use href="#sp1" y="15"/><use href="#sp1" y="30"/><use href="#sp1" y="45"/><use href="#sp1" y="60"/>
+  </g>
+  <!-- staff bottom -->
+  <g transform="translate(0 860)" stroke="#7c5cf6" fill="none" stroke-width="1.6" opacity=".36">
+    <use href="#sp2" y="0"/><use href="#sp2" y="15"/><use href="#sp2" y="30"/><use href="#sp2" y="45"/><use href="#sp2" y="60"/>
+  </g>
+
+  <!-- notes: teal -->
+  <g fill="#0ea5b7" stroke="#0ea5b7" opacity=".55">
+    <use href="#q" transform="translate(150 215)"/>
+    <use href="#b" transform="translate(330 235) rotate(-4)"/>
+    <use href="#q" transform="translate(770 238)"/>
+    <use href="#e" transform="translate(1290 215)"/>
+    <use href="#b" transform="translate(1690 175) rotate(-5)"/>
+    <use href="#q" transform="translate(340 950)"/>
+    <use href="#e" transform="translate(1260 985)"/>
+    <use href="#b" transform="translate(1790 930) rotate(-4)"/>
+  </g>
+  <!-- notes: violet -->
+  <g fill="#7c5cf6" stroke="#7c5cf6" opacity=".5">
+    <use href="#e" transform="translate(560 262)"/>
+    <use href="#s" transform="translate(1135 245)"/>
+    <use href="#b" transform="translate(120 975) rotate(-4)"/>
+    <use href="#b" transform="translate(1020 940) rotate(-3)"/>
+    <use href="#q" transform="translate(1620 995)"/>
+  </g>
+  <!-- notes: gold (matches the logo) -->
+  <g fill="#c9972f" stroke="#c9972f" opacity=".5">
+    <use href="#b" transform="translate(965 225) rotate(-4)"/>
+    <use href="#e" transform="translate(540 960)"/>
+    <use href="#s" transform="translate(1405 960)"/>
+    <use href="#q" transform="translate(800 905)"/>
+  </g>
+
+  <!-- large floating notes -->
+  <g fill="#0ea5b7" stroke="#0ea5b7" opacity=".16">
+    <use href="#q" transform="translate(900 470) rotate(12) scale(1.9)"/>
+    <use href="#b" transform="translate(1180 700) rotate(18) scale(2)"/>
+  </g>
+  <g fill="#7c5cf6" stroke="#7c5cf6" opacity=".15">
+    <use href="#e" transform="translate(640 600) rotate(-16) scale(1.7)"/>
+    <use href="#q" transform="translate(1010 800) rotate(8) scale(1.5)"/>
+  </g>
+  <g fill="#c9972f" stroke="#c9972f" opacity=".18">
+    <use href="#e" transform="translate(440 430) rotate(-10) scale(1.4)"/>
+  </g>
+</svg>
