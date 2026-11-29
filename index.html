@@ -239,7 +239,7 @@
   nav{padding:12px 28px;background:rgba(7,9,15,.55);backdrop-filter:var(--glass);border-bottom:1px solid var(--border)}
   nav ul a{position:relative;padding:6px 2px}nav ul a::after{content:"";position:absolute;right:0;bottom:0;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.25s}nav ul a:hover::after{width:100%}
   .panel{border-radius:20px;background:var(--panel);backdrop-filter:var(--glass)}
-  .btns button,.panel select,.tuning-sel button,.chord-nav button{border-radius:10px;transition:.2s;backdrop-filter:blur(6px)}
+  .btns button,.panel select,.tuning-sel button,.chord-nav button{border-radius:10px;transition:.2s}
   .btns button:hover{transform:translateY(-1px);border-color:rgba(34,211,238,.5)}
   .btns button.active,.tuning-sel button.active,.chord-nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07090f;border-color:transparent;box-shadow:0 6px 18px rgba(34,211,238,.35)}
   section h2{font-size:42px;letter-spacing:-.5px;background:linear-gradient(180deg,#fff,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -277,7 +277,8 @@
 
   /* ===== LIGHT & LIVELY MUSIC THEME ===== */
   :root{--bg:#f6f8fc;--panel:rgba(255,255,255,.78);--accent:#0ea5b7;--accent2:#7c5cf6;--text:#1a2033;--muted:#5b667d;--border:rgba(20,30,60,.10);--glass:blur(16px) saturate(140%)}
-  body{color:var(--text);background:#f6f8fc url('bg-music.svg') center top / cover fixed no-repeat}
+  body{color:var(--text);background:#f6f8fc}
+  body::after{content:"";position:fixed;inset:0;background:url('bg-music.svg') center / cover no-repeat;pointer-events:none;z-index:-2;transform:translateZ(0)}
   body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(246,248,252,.12),rgba(246,248,252,.38));pointer-events:none;z-index:-1}
   nav{background:rgba(255,255,255,.7);border-bottom:1px solid var(--border)}
   nav ul a{color:var(--muted)}nav ul a:hover{color:var(--accent)}
@@ -822,6 +823,58 @@
   .hero-text h1{font-size:clamp(38px,6vw,78px);line-height:1.08;font-weight:900;letter-spacing:-1.5px}
   .hero-text h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero-text p{font-size:17px;line-height:1.9}
+  /* ===== perf + mobile polish ===== */
+  button,a,.cta,select,input,label{touch-action:manipulation}
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  @media(max-width:900px){
+    #hero canvas{touch-action:pan-y!important}
+    .btns button,.panel select,.tuning-sel button,.chord-nav button,.hint,#stats,.part-info,.chord-box,.metro,.quiz,.dock,.lockmsg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+
+  /* ===== cinematic scroll: pinned hero + camera flight ===== */
+  #heroTrack{position:relative;height:340vh}
+  #heroTrack #hero{position:sticky;top:0}
+  #chapters{position:absolute;z-index:4;right:6%;bottom:96px;width:min(380px,calc(100% - 28px));pointer-events:none;opacity:0;transform:translate3d(0,24px,0);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.8,.2,1)}
+  html[lang=en] #chapters{right:auto;left:6%}
+  #chapters.on{opacity:1;transform:none}
+  #chapters .cc{background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:22px;padding:18px 20px;box-shadow:0 18px 50px rgba(30,40,80,.14)}
+  #chapters small{display:block;font-family:var(--en-font);font-weight:900;font-size:12px;letter-spacing:3px;color:var(--accent);margin-bottom:6px;direction:ltr;text-align:start}
+  #chapters b{display:block;font-size:22px;line-height:1.35;margin-bottom:6px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  #chapters p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
+  #chapters .rail{display:flex;gap:5px;margin-top:14px}
+  #chapters .rail i{flex:1;height:3px;border-radius:3px;background:rgba(20,30,60,.12);overflow:hidden;position:relative}
+  #chapters .rail i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(var(--f,0));transform-origin:0 50%}
+  html[dir=rtl] #chapters .rail i::after{transform-origin:100% 50%}
+  @media(max-width:900px){
+    #heroTrack{height:270vh;height:270svh}
+    #chapters,html[lang=en] #chapters{right:14px;left:14px;bottom:92px;width:auto}
+    #chapters .cc{padding:14px 16px;border-radius:18px}
+    #chapters b{font-size:18px}#chapters p{font-size:13px;line-height:1.7}
+  }
+  @media(prefers-reduced-motion:reduce){#heroTrack{height:auto}#heroTrack #hero{position:relative}#chapters{display:none}}
+
+  /* hero intro */
+  .hero-text>*{animation:heroRise 1s cubic-bezier(.22,.8,.2,1) backwards}
+  .hero-text>*:nth-child(2){animation-delay:.12s}.hero-text>*:nth-child(3){animation-delay:.24s}
+  @keyframes heroRise{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+
+  /* cinematic section entrance (class added by JS) */
+  main>section.cine::before{opacity:0;transform:translate3d(0,-12px,0);transition:opacity .8s ease,transform .9s cubic-bezier(.22,.8,.2,1)}
+  main>section.cine.cine-in::before{opacity:.9;transform:none}
+  main>section.cine>:nth-child(-n+3){opacity:0;transform:translate3d(0,46px,0);transition:opacity .9s cubic-bezier(.22,.8,.2,1),transform 1s cubic-bezier(.22,.8,.2,1)}
+  main>section.cine>h2:nth-child(-n+3){filter:blur(10px);transition:opacity .9s cubic-bezier(.22,.8,.2,1),transform 1s cubic-bezier(.22,.8,.2,1),filter 1s ease}
+  main>section.cine.cine-in>:nth-child(-n+3){opacity:1;transform:none}
+  main>section.cine.cine-in>h2:nth-child(-n+3){filter:none}
+  main>section.cine.cine-in>:nth-child(2){transition-delay:.1s}
+  main>section.cine.cine-in>:nth-child(3){transition-delay:.2s}
+
+  /* background parallax driven by scroll (progressive enhancement, runs on the compositor) */
+  @keyframes bgDrift{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(0,-5%,0) scale(1.1)}}
+  @supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){body::after{animation:bgDrift linear both;animation-timeline:scroll(root block)}}}
 </style>
 </head>
 <body>
@@ -857,6 +910,7 @@
 <!-- ============ HERO 3D ============ -->
 <div class="notes" id="notes"></div>
 <noscript><p style="padding:20px;text-align:center" data-i="s12">برای مشاهده مدل سه‌بعدی گیتار، جاوااسکریپت را فعال کنید. Guitar 3D شامل تیونر آنلاین، آکوردها، مترونوم و آموزش اجزای گیتار است.</p></noscript>
+<div id="heroTrack">
 <div id="hero">
   <div class="stage-glow"></div>
   <div class="hero-text">
@@ -971,6 +1025,7 @@
     </div>
   </div>
   <div class="mhint" data-i="mhint">👆 بچرخانید · دو انگشت = زوم</div>
+</div>
 </div>
 
 <!-- ============ TYPES ============ -->
@@ -1337,14 +1392,15 @@ const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x7c5cf6,s
 const guitar=new THREE.Group(); scene.add(guitar);
 const parts={}; let strings=[]; let stringBaseY=[];
 // ---- procedural high-res wood grain textures ----
-function woodTexture(base,dark,rings=28,size=2048,noise=.28){ const c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d');
+function woodTexture(base,dark,rings=28,size=(IS_MOBILE?1024:1536),noise=.28){ const c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d');
   g.fillStyle=base; g.fillRect(0,0,size,size);
   for(let i=0;i<rings*6;i++){ const y=i*(size/(rings*6)); const w=Math.random()*3+.5; g.strokeStyle=dark; g.globalAlpha=Math.random()*noise+.05; g.lineWidth=w; g.beginPath(); for(let x=0;x<=size;x+=16){ g.lineTo(x, y+Math.sin(x*.012+i)*6+Math.sin(x*.05+i*3)*2); } g.stroke(); }
   g.globalAlpha=1; const id=g.getImageData(0,0,size,size); const d=id.data; for(let i=0;i<d.length;i+=4){ const n=(Math.random()-.5)*14; d[i]+=n;d[i+1]+=n;d[i+2]+=n; } g.putImageData(id,0,0);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t; }
 function bumpFrom(tex){ const t=tex.clone(); t.colorSpace=THREE.NoColorSpace; t.needsUpdate=true; return t; }
 const spruceTex=woodTexture('#e6c48e','#c49a5a',70), mahoganyTex=woodTexture('#6b3a1e','#3a1c0a',30), rosewoodTex=woodTexture('#2a1a12','#0e0805',24), mapleTex=woodTexture('#d9b98a','#b08a55',36);
-const bodyMat=new THREE.MeshPhysicalMaterial({color:0xc98a3c,map:spruceTex,bumpMap:bumpFrom(spruceTex),bumpScale:.004,roughness:.35,metalness:.0,clearcoat:.8,clearcoatRoughness:.15,reflectivity:.4});
+let _spruceBump=null; function spruceBump(){ return _spruceBump||(_spruceBump=bumpFrom(spruceTex)); }
+const bodyMat=new THREE.MeshPhysicalMaterial({color:0xc98a3c,map:spruceTex,bumpMap:spruceBump(),bumpScale:.004,roughness:.35,metalness:.0,clearcoat:.8,clearcoatRoughness:.15,reflectivity:.4});
 const neckMat=new THREE.MeshPhysicalMaterial({color:0xffffff,map:mahoganyTex,bumpMap:bumpFrom(mahoganyTex),bumpScale:.003,roughness:.45,clearcoat:.5,clearcoatRoughness:.3});
 const mapleMat=new THREE.MeshPhysicalMaterial({color:0xffffff,map:mapleTex,roughness:.4,clearcoat:.6});
 const fretMat=new THREE.MeshPhysicalMaterial({color:0xffffff,map:rosewoodTex,bumpMap:bumpFrom(rosewoodTex),bumpScale:.002,roughness:.55});
@@ -1415,12 +1471,12 @@ function buildGuitar(type){
   const depth = isE?.22:.5;
   const fbW = kind==='classical'?.36:(type==='bass'?.28:.3);
   // ---- body ----
-  const bodyGeo=new THREE.ExtrudeGeometry(bodyShape(kind),{depth,bevelEnabled:true,bevelThickness:isE?.07:.035,bevelSize:isE?.07:.035,bevelSegments:16,curveSegments:seg(160)});
+  const bodyGeo=new THREE.ExtrudeGeometry(bodyShape(kind),{depth,bevelEnabled:true,bevelThickness:isE?.07:.035,bevelSize:isE?.07:.035,bevelSegments:IS_MOBILE?5:10,curveSegments:seg(160)});
   bodyGeo.center(); bodyGeo.rotateX(-Math.PI/2);
   const body=new THREE.Mesh(bodyGeo,bodyMat); body.castShadow=body.receiveShadow=true; body.position.y=-1.0; guitar.add(body); parts.body=body;
   const topY = body.position.y + depth/2 + (isE?.07:.035);
   if(!isE){ const pts=bodyShape(kind).getPoints(160).map(v=>new THREE.Vector3(v.x,0,-v.y)); const curve=new THREE.CatmullRomCurve3(pts,true);
-    const bind=new THREE.Mesh(new THREE.TubeGeometry(curve,600,.012,16,true),new THREE.MeshPhysicalMaterial({color:0xf3ead2,roughness:.35,clearcoat:.8})); bind.position.set(0,topY-.012,0); guitar.add(bind);
+    const bind=new THREE.Mesh(new THREE.TubeGeometry(curve,IS_MOBILE?220:400,.012,8,true),new THREE.MeshPhysicalMaterial({color:0xf3ead2,roughness:.35,clearcoat:.8})); bind.position.set(0,topY-.012,0); guitar.add(bind);
     const bind2=bind.clone(); bind2.position.y=body.position.y-depth/2+.012; guitar.add(bind2); }
   // ---- soundhole / pickups ----
   if(!isE){
@@ -1546,7 +1602,7 @@ function buildGuitar(type){
 /* ---------- finish / color ---------- */
 const COLORS=[0xc98a3c,0x2b1a10,0xb8262b,0x1c4fa1,0x1e8a4c,0xf5f0e6,0x111111,0xd4a017,0x7a2d8e,0x0f172a];
 let currentFinish='gloss';
-function applyFinish(f){ currentFinish=f; const wood=!(currentType==='electric'||currentType==='bass'); bodyMat.map=wood?spruceTex:null; bodyMat.bumpMap=wood?bumpFrom(spruceTex):null; bodyMat.metalness=0; bodyMat.roughness=.35; bodyMat.clearcoat=.8; bodyMat.clearcoatRoughness=.15;
+function applyFinish(f){ currentFinish=f; const wood=!(currentType==='electric'||currentType==='bass'); bodyMat.map=wood?spruceTex:null; bodyMat.bumpMap=wood?spruceBump():null; bodyMat.metalness=0; bodyMat.roughness=.35; bodyMat.clearcoat=.8; bodyMat.clearcoatRoughness=.15;
   if(f==='matte'){bodyMat.roughness=.8;bodyMat.clearcoat=0;} if(f==='metal'){bodyMat.map=null;bodyMat.bumpMap=null;bodyMat.metalness=.95;bodyMat.roughness=.12;bodyMat.clearcoat=1;}
   if(f==='sunburst'){ const c=document.createElement('canvas'); c.width=c.height=1024; const g=c.getContext('2d'); const gr=g.createRadialGradient(512,512,120,512,512,620); gr.addColorStop(0,'rgba(246,199,106,0)'); gr.addColorStop(.55,'rgba(184,70,30,.75)'); gr.addColorStop(1,'rgba(20,8,4,.98)'); g.drawImage(spruceTex.image,0,0,1024,1024); g.fillStyle=gr; g.fillRect(0,0,1024,1024); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); bodyMat.map=t; bodyMat.color.set(0xffffff); }
   else bodyMat.color.set(currentColor); bodyMat.needsUpdate=true; }
@@ -1602,7 +1658,7 @@ document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camAnim={from:
 const labelDefs={headstock:'سر گیتار',tuners:'گوشی‌ها',nut:'شیطانک',fretboard:'صفحه انگشت‌گذاری',frets:'فرت‌ها',body:'بدنه',soundhole:'دهانه صوتی',bridge:'خرک',pickups:'پیکاپ‌ها',strings:'سیم‌ها',pickguard:'صفحه محافظ',knobs:'ولوم و تُن',neck:'دسته'};
 const labelLayer=document.createElement('div'); labelLayer.style.cssText='position:absolute;inset:0;pointer-events:none;'; hero.appendChild(labelLayer);
 const labelEls={}; for(const k in labelDefs){ const el=document.createElement('div'); el.textContent=labelDefs[k]; el.dataset.k=k; el.style.cssText='position:absolute;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#22d3ee;padding:3px 9px;border-radius:12px;font-size:11px;border:1px solid rgba(34,211,238,.5);display:none;white-space:nowrap'; labelLayer.appendChild(el); labelEls[k]=el; }
-function updateLabels(){ const on=document.getElementById('labels').checked; const v=new THREE.Vector3(); for(const k in labelEls){ const p=parts[k]; if(!on||!p){labelEls[k].style.display='none';continue;} new THREE.Box3().setFromObject(p).getCenter(v); v.project(camera); labelEls[k].style.display='block'; labelEls[k].style.left=(v.x*.5+.5)*innerWidth+'px'; labelEls[k].style.top=(-v.y*.5+.5)*innerHeight+'px'; } }
+var _lblEl=null,_lblWasOn=null; function updateLabels(){ const on=(_lblEl||(_lblEl=document.getElementById('labels'))).checked; if(!on&&_lblWasOn===false) return; _lblWasOn=on; const v=new THREE.Vector3(); for(const k in labelEls){ const p=parts[k]; if(!on||!p){labelEls[k].style.display='none';continue;} new THREE.Box3().setFromObject(p).getCenter(v); v.project(camera); labelEls[k].style.display='block'; labelEls[k].style.left=(v.x*.5+.5)*innerWidth+'px'; labelEls[k].style.top=(-v.y*.5+.5)*innerHeight+'px'; } }
 
 // highlight part
 let hl=null,hlMats=[];
@@ -1622,21 +1678,62 @@ document.getElementById('fsBtn').onclick=()=>{ hero.requestFullscreen?.(); };
 
 function updateTri(){ let t=0; scene.traverse(o=>{if(o.isMesh){const g=o.geometry; t+= g.index? g.index.count/3 : g.attributes.position.count/3;}}); const te=document.getElementById('tri'); if(te) te.textContent=Math.round(t).toLocaleString('en'); }
 
+/* ---------- cinematic scroll: pinned hero, the camera flies through the guitar ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroTrack=document.getElementById('heroTrack'), heroText=hero.querySelector('.hero-text');
+const CHAPTERS=[
+  {k:['soundhole','pickups','body'],dir:[-.5,.85,.45],d:2.7,fa:['جعبه‌ی صدا','بدنه صدای سیم‌ها را تقویت می‌کند و به هر گیتار شخصیت صوتی خودش را می‌دهد.'],en:['The soundbox','The body amplifies the strings and gives every guitar its own voice.']},
+  {k:['fretboard','neck'],dir:[.75,.6,.5],d:3.1,fa:['دسته و فرت‌ها','هر فرت یک نیم‌پرده بالاتر از قبلی است؛ همین فاصله‌ها نت‌ها را می‌سازند.'],en:['Neck & frets','Each fret is one semitone higher than the last. These spacings create the notes.']},
+  {k:['headstock'],dir:[-.6,.6,.65],d:2.4,fa:['سر گیتار','گوشی‌ها کشش سیم‌ها را تنظیم می‌کنند و کوک را نگه می‌دارند.'],en:['The headstock','Tuners set the string tension and hold the pitch.']},
+  {k:null,dir:[0,.4,1],d:9,fa:['همه‌ی قطعات، یکجا','نگاهی از نزدیک به اجزای گیتار. حالا نوبت شماست؛ ادامه دهید و بیشتر کاوش کنید.'],en:['Every part, at a glance','A close look at every component. Your turn: keep scrolling to explore.']}
+];
+const KEYS=[{p:0,pose:'cap'},{p:.07,pose:'cap'},{p:.25,ch:0},{p:.43,ch:1},{p:.61,ch:2},{p:.79,ch:3},{p:.93,pose:'home'},{p:1,pose:'home'}];
+const _bx=new THREE.Box3(), _cv=new THREE.Vector3(), _o1=new THREE.Vector3(), _o2=new THREE.Vector3(), _s1=new THREE.Spherical(), _s2=new THREE.Spherical();
+const capPos=new THREE.Vector3(), capTgt=new THREE.Vector3(), homePos=new THREE.Vector3(), homeTgt=new THREE.Vector3(), pA=new THREE.Vector3(), tA=new THREE.Vector3(), pB=new THREE.Vector3(), tB=new THREE.Vector3();
+function chapterPose(c,pos,tgt){ tgt.set(0,.2,0); if(c.k){ for(const k of c.k){ const o=parts[k]; if(o){ _bx.setFromObject(o); if(!_bx.isEmpty()){ _bx.getCenter(tgt); break; } } } } _cv.set(c.dir[0],c.dir[1],c.dir[2]).normalize().multiplyScalar(c.d*(innerWidth<innerHeight?1.18:1)); pos.copy(tgt).add(_cv); }
+function poseOf(key,pos,tgt){ if(key.pose==='cap'){ pos.copy(capPos); tgt.copy(capTgt); } else if(key.pose==='home'){ pos.copy(homePos); tgt.copy(homeTgt); } else chapterPose(CHAPTERS[key.ch],pos,tgt); }
+/* orbit around the target (shortest way round) so the camera never cuts through the guitar */
+function blendPose(u){ controls.target.lerpVectors(tA,tB,u); _o1.subVectors(pA,tA); _o2.subVectors(pB,tB); _s1.setFromVector3(_o1); _s2.setFromVector3(_o2); let dth=_s2.theta-_s1.theta; if(dth>Math.PI) dth-=2*Math.PI; else if(dth<-Math.PI) dth+=2*Math.PI; _s1.set(_s1.radius+(_s2.radius-_s1.radius)*u, _s1.phi+(_s2.phi-_s1.phi)*u, _s1.theta+dth*u); camera.position.copy(controls.target).add(_o1.setFromSpherical(_s1)); }
+const chEl=document.createElement('div'); chEl.id='chapters'; chEl.setAttribute('aria-hidden','true');
+chEl.innerHTML='<div class="cc"><small></small><b></b><p></p><div class="rail"><i></i><i></i><i></i><i></i></div></div>'; hero.appendChild(chEl);
+const chCC=chEl.firstChild, chS=chEl.querySelector('small'), chB=chEl.querySelector('b'), chP=chEl.querySelector('p'), chR=[...chEl.querySelectorAll('.rail i')];
+let curCh=-1, lastLang=LANG, spT=0, sp=0, cineOn=false, lastEx=-1;
+function showChapter(n){ if(n===curCh) return; const prev=curCh; curCh=n; if(n<0){ chEl.classList.remove('on'); return; } const c=CHAPTERS[n], d=LANG==='en'?c.en:c.fa; chS.textContent='0'+(n+1)+' / 0'+CHAPTERS.length; chB.textContent=d[0]; chP.textContent=d[1]; chEl.classList.add('on'); if(prev>=0&&chCC.animate) chCC.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.22,.8,.2,1)'}); }
+function readScroll(){ if(!heroTrack||REDUCED){ spT=0; return; } const r=heroTrack.getBoundingClientRect(), span=r.height-hero.offsetHeight; spT=span>0?Math.min(1,Math.max(0,-r.top/span)):0; }
+addEventListener('scroll',readScroll,{passive:true}); addEventListener('resize',readScroll); readScroll();
+function scrollCine(dt){
+  sp+=(spT-sp)*Math.min(1,dt*5); if(Math.abs(spT-sp)<.0004) sp=spT;
+  if(sp<=.0015){ if(cineOn){ cineOn=false; controls.enabled=true; const ar=document.getElementById('autoRot'); controls.autoRotate=ar?ar.checked:true; applyExplode(); lastEx=-1; showChapter(-1); heroText.style.opacity=''; heroText.style.visibility=''; } return; }
+  if(!cineOn){ cineOn=true; controls.enabled=false; controls.autoRotate=false; capPos.copy(camera.position); capTgt.copy(controls.target); const pt=innerWidth<innerHeight; homeTgt.set(0,pt?-.55:.2,0); homePos.set(-3.2,1.2,5.5).setLength(pt?7.2:6.45); }
+  let i=0; while(i<KEYS.length-2&&sp>KEYS[i+1].p) i++;
+  const a=KEYS[i], b=KEYS[i+1], x=Math.min(1,Math.max(0,(sp-a.p)/(b.p-a.p))), u=x*x*(3-2*x);
+  poseOf(a,pA,tA); poseOf(b,pB,tB); blendPose(u);
+  const f=Math.min(1,sp/.07); heroText.style.opacity=String(1-f); heroText.style.visibility=f>=1?'hidden':'';
+  if(LANG!==lastLang){ lastLang=LANG; curCh=-1; }
+  let n=-1; for(let j=0;j<CHAPTERS.length;j++){ if(Math.abs(sp-KEYS[j+2].p)<.095){ n=j; break; } } showChapter(n);
+  if(n>=0) for(let j=0;j<chR.length;j++) chR[j].style.setProperty('--f',(j<n?1:(j===n?Math.min(1,Math.max(0,(sp-(KEYS[n+2].p-.095))/.19)):0)).toFixed(3));
+  const ex=(sp>.7&&sp<.9)?1:0; if(ex!==lastEx){ lastEx=ex; parts._targetExplode=ex; }
+}
+if(!REDUCED){ const cv=renderer.domElement; cv.style.opacity='0'; cv.style.transition='opacity 1.4s ease .15s'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ cv.style.opacity='1'; })); }
+
 // loop
 const clock=new THREE.Clock(); let frames=0,fpsT=0;
 let heroVisible=true; new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;},{threshold:0}).observe(hero);
-let mobAcc=0; function loop(){ requestAnimationFrame(loop); const dt=clock.getDelta(); const t=clock.elapsedTime; if(!heroVisible||document.hidden) return; if(IS_MOBILE){ mobAcc+=dt; if(mobAcc<1/40) return; mobAcc=0; }
-  frames++; fpsT+=dt; if(fpsT>=1){frames=0;fpsT=0;}
+let mobAcc=0, curPR=renderer.getPixelRatio(), lowStreak=0;
+/* adaptive quality: if the device is slow, lower the render resolution step by step (then turn bloom off) */
+function adaptQuality(fps){ if(fps<(IS_MOBILE?22:38)) lowStreak++; else lowStreak=0; if(lowStreak<2) return; lowStreak=0; if(curPR>.65){ curPR=Math.max(.65,curPR*.8); renderer.setPixelRatio(curPR); composer.setPixelRatio(curPR); renderer.setSize(innerWidth,innerHeight); composer.setSize(innerWidth,innerHeight); } else if(bloom.enabled){ bloom.enabled=false; } }
+function loop(){ requestAnimationFrame(loop); let dt=clock.getDelta(); const t=clock.elapsedTime; if(!heroVisible||document.hidden){ frames=0; fpsT=0; mobAcc=0; return; } if(IS_MOBILE){ mobAcc+=dt; if(mobAcc<1/40) return; dt=mobAcc; mobAcc=0; }
+  frames++; fpsT+=dt; if(t<5){ frames=0; fpsT=0; } else if(fpsT>=1.5){ adaptQuality(frames/fpsT); frames=0; fpsT=0; }
   if(camAnim){ camAnim.t=Math.min(1,camAnim.t+dt*1.5); const e=1-Math.pow(1-camAnim.t,3); camera.position.lerpVectors(camAnim.from,camAnim.to,e); if(camAnim.t>=1)camAnim=null; }
   strings.forEach((s,i)=>{ if(s.userData.vib>0.001){ s.position.y=stringBaseY[i]+Math.sin(t*90+i)*0.02*s.userData.vib; s.scale.x=s.scale.z=1+s.userData.vib*1.5; s.userData.vib*=Math.pow(0.15,dt);} else {s.position.y=stringBaseY[i];s.scale.x=s.scale.z=1;} });
   guitar.position.y=floatOn?.3+Math.sin(t*.8)*.05:.3;
   particles.rotation.y=t*.02; rim.position.x=Math.sin(t*.5)*4;
-  tickExplode(dt); controls.update(); if(IS_MOBILE) renderer.render(scene,camera); else composer.render(); updateLabels(); }
+  tickExplode(dt); scrollCine(dt); controls.update(); if(IS_MOBILE) renderer.render(scene,camera); else composer.render(); updateLabels(); }
 buildGuitar('acoustic'); setEnv('studio'); loop();
 /* shared-link loader (#cfg=...): runs after the first build, otherwise it was overwritten / hit openMidi before its declaration */
 (function(){ const m=location.hash.match(/cfg=([A-Za-z0-9+/=]+)/); if(!m) return; try{ const c=JSON.parse(atob(m[1])); if(openMidi[c.t]){ setActive('#typeBtns','t',c.t); buildGuitar(c.t); } if(typeof c.c==='number'){ currentColor=c.c; } if(c.f){ setActive('#finishBtns','f',c.f); applyFinish(c.f); } if(c.e){ setActive('#envBtns','e',c.e); setEnv(c.e); } if(HW[c.hw]) applyHw(c.hw); if(['rosewood','ebony','maple'].includes(c.fb)) applyFb(c.fb); history.replaceState(null,'',location.pathname); }catch(err){} })();
 function frameCam(){ const portrait=innerWidth<innerHeight; guitar.scale.setScalar(portrait?.74:1); if(typeof lefty!=='undefined'&&lefty) guitar.scale.x*=-1; camera.fov=portrait?58:40; camera.updateProjectionMatrix(); if(portrait){ controls.target.set(0,-.55,0); const d=camera.position.length(); if(d<6.2||camAnim===null&&d>9) camera.position.setLength(7.2); } else { controls.target.set(0,.2,0); } }
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);frameCam();}); frameCam();
+let _lw=innerWidth,_lh=innerHeight; addEventListener('resize',()=>{ if(IS_MOBILE&&innerWidth===_lw&&Math.abs(innerHeight-_lh)<170) return; /* mobile URL-bar show/hide: no need to rebuild the canvas */ _lw=innerWidth; _lh=innerHeight; camera.aspect=innerWidth/innerHeight;renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);frameCam();}); frameCam();
 // touch: one finger rotates guitar, page scroll via panel/other areas; two fingers zoom
 controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN}; controls.enablePan=false; if(IS_MOBILE){ controls.enableZoom=true; controls.rotateSpeed=.7; controls.autoRotateSpeed=.9; }
 
@@ -2007,13 +2104,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   let cur=0; const setCur=i=>{ cur=i; const id=secs[i].id; dock.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===id)); document.body.classList.toggle('past-hero',i>0); };
   const so=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ setCur(secs.indexOf(e.target)); } }); },{rootMargin:'-45% 0px -45% 0px'}); secs.forEach(s=>so.observe(s));
   addEventListener('scroll',()=>{ const p=scrollY/(document.documentElement.scrollHeight-innerHeight); pbar.style.transform=`scaleX(${Math.min(1,Math.max(0,p))})`; },{passive:true});
-  const go=i=>{ i=Math.max(0,Math.min(secs.length-1,i)); secs[i].scrollIntoView({behavior:'smooth',block:'start'}); };
+  const go=i=>{ i=Math.max(0,Math.min(secs.length-1,i)); if(i===0){ scrollTo({top:0,behavior:'smooth'}); return; } secs[i].scrollIntoView({behavior:'smooth',block:'start'}); };
+  document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href="#hero"]'); if(a){ e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); } });
   addEventListener('keydown',e=>{ if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return; if(e.key==='PageDown'||(e.key==='ArrowDown'&&e.altKey)){ e.preventDefault(); go(cur+1); } if(e.key==='PageUp'||(e.key==='ArrowUp'&&e.altKey)){ e.preventDefault(); go(cur-1); } });
   // "next section" floating button
   const nb=document.createElement('button'); nb.className='nextSec'; nb.innerHTML='<span></span><i>↓</i>'; nb.onclick=()=>go(cur+1); document.body.appendChild(nb);
   const upd=()=>{ const n=secs[cur+1]; nb.hidden=!n; if(n){ const a=dock.querySelector(`a[data-sec="${n.id}"]`); nb.querySelector('span').textContent=a?a.title:''; } }; new MutationObserver(upd).observe(dock,{attributes:true,subtree:true,attributeFilter:['class']}); upd();
 })();
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* cinematic section entrance: heading + first blocks glide in when a section arrives */
+(function(){ if(REDUCED) return; const ss=[...document.querySelectorAll('main>section')]; ss.forEach(s=>s.classList.add('cine')); const o=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('cine-in'); o.unobserve(e.target); } }),{threshold:.06,rootMargin:'0px 0px -6% 0px'}); ss.forEach(s=>o.observe(s)); })();
 </script>
 </body>
 </html>
