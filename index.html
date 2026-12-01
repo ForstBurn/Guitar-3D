@@ -875,9 +875,117 @@
   /* background parallax driven by scroll (progressive enhancement, runs on the compositor) */
   @keyframes bgDrift{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(0,-5%,0) scale(1.1)}}
   @supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){body::after{animation:bgDrift linear both;animation-timeline:scroll(root block)}}}
+
+  /* ===== preloader: spinning 3D note ===== */
+  html.is-loading,html.is-loading body{overflow:hidden}
+  #preload{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(900px 620px at 50% 42%,#18224d 0%,#0a1026 58%,#050813 100%);color:#fff;transition:opacity .7s ease,visibility .7s,transform .9s cubic-bezier(.7,0,.2,1)}
+  #preload.out{opacity:0;visibility:hidden;transform:scale(1.08);pointer-events:none}
+  .pl-glow{position:absolute;left:50%;top:44%;width:560px;height:560px;max-width:120vw;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(14,165,183,.30),rgba(124,92,246,.18) 46%,transparent 70%);animation:plPulse 2.8s ease-in-out infinite alternate}
+  @keyframes plPulse{from{transform:scale(.88);opacity:.7}to{transform:scale(1.08);opacity:1}}
+  .pl-stage{position:relative;width:200px;height:220px;display:grid;place-items:center;perspective:900px;animation:plBob 2.4s ease-in-out infinite alternate}
+  @keyframes plBob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+  .pl-ring{position:absolute;left:50%;top:52%;width:210px;height:210px;margin:-105px 0 0 -105px;border-radius:50%;border:2px solid rgba(124,92,246,.38);border-top-color:#22d3ee;border-bottom-color:rgba(230,193,104,.8);transform:rotateX(70deg);animation:plRing 2.6s linear infinite}
+  @keyframes plRing{to{transform:rotateX(70deg) rotateZ(360deg)}}
+  .pl-note{position:relative;width:130px;height:152px;transform-style:preserve-3d;animation:plSpin 3.4s linear infinite}
+  @keyframes plSpin{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(360deg)}}
+  .pl-l{position:absolute;inset:0}
+  .pl-l svg{display:block;width:100%;height:100%;fill:currentColor}
+  .pl-brand{text-align:center;display:flex;flex-direction:column;gap:8px}
+  .pl-brand b{font:900 22px/1 var(--en-font,Inter,system-ui,sans-serif);letter-spacing:6px;background:linear-gradient(90deg,#b8862b,#f4dc9a 50%,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+  .pl-brand i{font-style:normal;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.62)}
+  .pl-bar{width:190px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+  .pl-bar span{display:block;height:100%;width:45%;border-radius:3px;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f4dc9a);animation:plBar 1.5s ease-in-out infinite}
+  @keyframes plBar{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+  @keyframes plFlip{to{transform:rotateY(360deg)}}
+  @keyframes plShimmer{to{background-position:-220% 0}}
+  /* small spinning note for sections that load data */
+  .lb-status.busy::before{content:"♫";display:inline-block;color:var(--accent);font-size:16px;margin-inline-end:6px;animation:plFlip 1.1s linear infinite}
+  /* image skeleton while the gallery loads */
+  .gal .g{background:linear-gradient(110deg,#e8eef5 30%,#f7fafc 50%,#e8eef5 70%);background-size:220% 100%;animation:plShimmer 1.3s linear 6}
+
+  /* ===== modern floating nav ===== */
+  nav{top:12px;left:0;right:0;width:min(1240px,calc(100% - 24px));margin:0 auto;border-radius:22px;padding:8px 14px;gap:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(20,30,60,.08);box-shadow:0 8px 30px rgba(30,40,80,.10);transition:box-shadow .3s,background .3s}
+  nav.scrolled{background:rgba(255,255,255,.92);box-shadow:0 14px 44px rgba(30,40,80,.16)}
+  nav .logo{order:0;flex:none}
+  nav .navR{order:2;margin-inline-start:0;gap:8px}
+  nav ul#navList{display:none;order:1;margin-inline:auto;gap:2px;padding:4px;background:rgba(20,30,60,.045);border-radius:16px;list-style:none}
+  nav ul#navList li{display:none}
+  nav ul#navList li:nth-child(2),nav ul#navList li:nth-child(3),nav ul#navList li:nth-child(4),nav ul#navList li:nth-child(5),nav ul#navList li:nth-child(6),nav ul#navList li:nth-child(8){display:block}
+  nav ul#navList a{display:block;padding:8px 14px;border-radius:12px;font-weight:700;font-size:13.5px;color:var(--muted);transition:color .2s,background .2s,box-shadow .2s}
+  nav ul#navList a::after{display:none}
+  nav ul#navList a:hover{color:var(--accent);background:rgba(14,165,183,.09)}
+  nav ul#navList a.on{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 16px rgba(14,165,183,.35)}
+  @media(min-width:1100px){nav ul#navList{display:flex}}
+  .menuBtn,.langBtn{height:40px;border-radius:14px;background:rgba(255,255,255,.92);border:1px solid rgba(20,30,60,.09);box-shadow:none;padding:0 14px}
+  .menuBtn:hover,.langBtn:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+  .authbar{gap:8px}
+  .authbar button{height:40px;padding:0 18px;border-radius:14px;font-size:13px;font-weight:800}
+  .authbar .ghost{background:transparent;border:1px solid transparent;box-shadow:none;color:var(--text)}
+  .authbar .ghost:hover{background:rgba(14,165,183,.09);color:var(--accent)}
+  .authbar:has(#avBtn){padding-block:3px;padding-inline:4px 14px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(20,30,60,.09);gap:8px;align-items:center}
+  #avBtn{width:36px;height:36px;box-shadow:0 0 0 3px rgba(14,165,183,.18)}
+  #nmBtn{font-weight:800;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #nmBtn::after{content:"▾";font-size:10px;margin-inline-start:6px;color:var(--muted)}
+  nav .umenu{top:calc(100% + 10px);left:12px;right:auto;border-radius:20px;padding:10px;min-width:250px;box-shadow:0 24px 60px rgba(30,40,80,.2)}
+  html[lang=en] nav .umenu{left:auto;right:12px}
+  .umenu.open{animation:megaIn .28s cubic-bezier(.22,.8,.2,1)}
+  .mega{top:78px;max-width:860px;border-radius:26px;padding:14px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+  .mega.open{animation:megaIn .28s cubic-bezier(.22,.8,.2,1)}
+  @keyframes megaIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+  main>section{scroll-margin-top:92px}
+  @media(max-width:900px){
+    nav{top:8px;width:calc(100% - 16px);border-radius:18px;padding:6px 8px 6px 10px}
+    .menuBtn{width:40px;padding:0;justify-content:center}
+    nav .umenu{left:8px;right:8px;min-width:0}
+    html[lang=en] nav .umenu{left:8px;right:8px}
+    .mega{top:68px}
+  }
+  @media(max-width:560px){
+    .authbar #loginBtn{font-size:0;width:40px;padding:0;border:1px solid rgba(20,30,60,.09);background:#fff}
+    .authbar #loginBtn::before{content:"👤";font-size:17px}
+    #nmBtn{display:none}
+    .authbar:has(#avBtn){padding:3px;border-radius:50%}
+    .authbar #signupBtn{padding:0 14px;font-size:12px}
+  }
+  @media(max-width:380px){.authbar #signupBtn{display:none}}
+
+  /* ===== page rhythm: open sections alternate with floating panels ===== */
+  main>section:nth-of-type(even){width:calc(100% - 32px);max-width:1360px;margin:28px auto;border-radius:44px;background:linear-gradient(155deg,rgba(14,165,183,.10),rgba(124,92,246,.10) 55%,rgba(230,193,104,.08));border:1px solid rgba(20,30,60,.07);box-shadow:0 30px 90px rgba(30,40,80,.07),inset 0 1px 0 rgba(255,255,255,.6)}
+  main>section:nth-of-type(even)::after{border-radius:inherit}
+  main>section:nth-of-type(even)>h2,main>section:nth-of-type(even)>.sub{text-align:center;margin-inline:auto}
+  @media(max-width:900px){main>section:nth-of-type(even){width:calc(100% - 16px);border-radius:28px;margin:18px auto}}
 </style>
 </head>
 <body>
+
+<div id="preload" role="status" aria-live="polite">
+  <div class="pl-glow"></div>
+  <div class="pl-stage"><div class="pl-ring"></div><div class="pl-note" id="plNote"></div></div>
+  <div class="pl-brand"><b>GUITAR-3D</b><i id="plTxt">در حال بارگذاری…</i></div>
+  <div class="pl-bar"><span></span></div>
+</div>
+<noscript><style>#preload{display:none!important}html.is-loading,html.is-loading body{overflow:auto!important}</style></noscript>
+<script>
+/* preloader: builds a thick 3D music note out of stacked SVG layers (pure CSS 3D, keeps spinning while the heavy scene builds) */
+(function(){
+  var d=document,h=d.documentElement,pl=d.getElementById('preload'); if(!pl) return; h.classList.add('is-loading');
+  var en=false; try{ en=localStorage.getItem('g3d_lang')==='en'; }catch(e){}
+  if(en){ var tx=d.getElementById('plTxt'); if(tx) tx.textContent='Loading…'; }
+  var svg='<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="30" cy="112" rx="19" ry="13.5" transform="rotate(-24 30 112)"/><ellipse cx="92" cy="100" rx="19" ry="13.5" transform="rotate(-24 92 100)"/><rect x="44" y="26" width="7" height="86"/><rect x="106" y="14" width="7" height="86"/><polygon points="44,26 113,12 113,36 44,50"/></svg>';
+  var n=d.getElementById('plNote'), N=18;
+  for(var i=0;i<N;i++){
+    var k=i/(N-1), face=(i===0||i===N-1), m=face?.55:0;
+    var r=Math.round((14+110*k)*(1-m)+255*m), g=Math.round((165-73*k)*(1-m)+255*m), b=Math.round((183+63*k)*(1-m)+255*m);
+    var s=d.createElement('div'); s.className='pl-l'; s.style.color='rgb('+r+','+g+','+b+')';
+    s.style.transform='translateZ('+((i-(N-1)/2)*2.2).toFixed(1)+'px)'; s.innerHTML=svg; n.appendChild(s);
+  }
+  var t0=Date.now(), fin=false;
+  function done(){ if(fin) return; fin=true; setTimeout(function(){ pl.classList.add('out'); h.classList.remove('is-loading'); setTimeout(function(){ if(pl.parentNode) pl.parentNode.removeChild(pl); },1000); },Math.max(0,1300-(Date.now()-t0))); }
+  function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(done); }); }
+  if(d.readyState==='complete') ready(); else addEventListener('load',ready);
+  setTimeout(done,9000);
+})();
+</script>
 
 <header>
 <nav aria-label="منوی اصلی">
@@ -2010,7 +2118,7 @@ const uid=e=>'u_'+btoa(unescape(encodeURIComponent(e))).replace(/[^a-zA-Z0-9]/g,
 async function lbPush(u){ try{ await fetch(LB_URL+uid(u.email),{method:'PUT',body:JSON.stringify({name:u.name,level:u.level,score:u.bestScore,attempts:u.attempts||0,perfects:(u.prizes||[]).length,avatar:safeAvatar(u.avatar)||null,t:Date.now()})}); }catch(e){} }
 async function lbFetch(){ const r=await fetch(LB_URL+'?values=true&format=json',{cache:'no-store'}); const rows=await r.json(); return rows.filter(([k])=>k.startsWith('u_')).map(([k,v])=>{try{const o=JSON.parse(v); return {name:String(o.name||'').slice(0,24),level:String(o.level||''),score:Math.max(0,Math.min(10,+o.score||0)),attempts:Math.max(0,+o.attempts||0),perfects:Math.max(0,Math.min(99,+o.perfects||0)),avatar:safeAvatar(o.avatar),t:+o.t||0};}catch(e){return null}}).filter(Boolean).filter(x=>x.attempts>0||x.score>0).sort((a,b)=>b.score-a.score||b.perfects-a.perfects||a.t-b.t); }
 const lbBox=document.getElementById('leaderboard');
-async function renderLeaderboard(){ const st=document.getElementById('lbStatus'); st.textContent=T('lbLoading'); st.classList.remove('live'); let rows=[]; try{ rows=await lbFetch(); st.textContent=T('lbLive')+' · '+rows.length+' '+T('lbPart'); st.classList.add('live'); }catch(e){ st.textContent=T('lbOffline'); rows=Object.values(DB.users).filter(x=>x.attempts>0).map(u=>({name:u.name,level:u.level,score:u.bestScore,perfects:(u.prizes||[]).length,attempts:u.attempts})); }
+async function renderLeaderboard(){ const st=document.getElementById('lbStatus'); st.textContent=T('lbLoading'); st.classList.remove('live'); st.classList.add('busy'); let rows=[]; try{ rows=await lbFetch(); st.classList.remove('busy'); st.textContent=T('lbLive')+' · '+rows.length+' '+T('lbPart'); st.classList.add('live'); }catch(e){ st.classList.remove('busy'); st.textContent=T('lbOffline'); rows=Object.values(DB.users).filter(x=>x.attempts>0).map(u=>({name:u.name,level:u.level,score:u.bestScore,perfects:(u.prizes||[]).length,attempts:u.attempts})); }
   const meU=me(); const medals=['🥇','🥈','🥉'];
   { const m=me(); if(m&&safeAvatar(m.avatar)) rows.forEach(r=>{ if(r.name===m.name&&!r.avatar) r.avatar=m.avatar; }); }
   lbBox.innerHTML=rows.length?`<table class="lb"><tr><th>${T('lbRank')}</th><th>${T('lbName')}</th><th>${T('lbLevel')}</th><th>${T('lbBest')}</th><th>${T('lbAtt')}</th></tr>${rows.slice(0,25).map((r,i)=>`<tr class="${meU&&r.name===meU.name&&r.level===meU.level?'me':''}"><td class="rank">${medals[i]?'<span class="medal">'+medals[i]+'</span>':i+1}</td><td><div class="nm"><span class="av">${safeAvatar(r.avatar)?'<img src="'+r.avatar+'" alt="">':esc((r.name||'?')[0].toUpperCase())}</span>${esc(r.name)}${r.perfects>0?'<span class="badge">🏅 '+T('p_master')+' ×'+r.perfects+'</span>':''}</div></td><td>${LVL(r.level)||'-'}</td><td><span class="bar"><i style="width:${r.score*10}%"></i></span>${r.score}/10</td><td>${r.attempts||0}</td></tr>`).join('')}</table>`:'<div class="locked">'+T('lbEmpty')+'</div>'; }
@@ -2114,6 +2222,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* cinematic section entrance: heading + first blocks glide in when a section arrives */
 (function(){ if(REDUCED) return; const ss=[...document.querySelectorAll('main>section')]; ss.forEach(s=>s.classList.add('cine')); const o=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('cine-in'); o.unobserve(e.target); } }),{threshold:.06,rootMargin:'0px 0px -6% 0px'}); ss.forEach(s=>o.observe(s)); })();
+/* nav: shadow when scrolled + highlight of the current section */
+(function(){ const nav=document.querySelector('header>nav'); if(!nav) return; const upd=()=>nav.classList.toggle('scrolled',scrollY>24); addEventListener('scroll',upd,{passive:true}); upd();
+  const dock=document.getElementById('dock'); const sync=()=>{ const on=dock&&dock.querySelector('a.on'); const id=on?on.dataset.sec:''; document.querySelectorAll('#navList a').forEach(a=>a.classList.toggle('on',!!id&&id!=='hero'&&a.getAttribute('href')==='#'+id)); };
+  if(dock){ new MutationObserver(sync).observe(dock,{attributes:true,childList:true,subtree:true,attributeFilter:['class']}); sync(); } })();
 </script>
 </body>
 </html>
