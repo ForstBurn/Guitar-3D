@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://kvdb.io; font-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="description" content="Guitar 3D: نمایش سه‌بعدی تعاملی گیتار آکوستیک، الکتریک، کلاسیک و بیس + تیونر آنلاین، کتابخانه آکورد، مترونوم، تاریخچه و آزمون گیتار. رایگان و بدون نصب.">
+<meta name="description" content="Explore interactive 3D guitars, tune with your microphone, learn chords and practice with a metronome and quiz. Free in your browser.">
 <meta name="keywords" content="گیتار, آموزش گیتار, تیونر گیتار آنلاین, آکورد گیتار, مترونوم آنلاین, گیتار سه بعدی, اجزای گیتار, تاریخچه گیتار, guitar 3d, online guitar tuner, guitar chords">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
-<meta http-equiv="content-language" content="fa">
+<meta http-equiv="content-language" content="en">
+<link rel="alternate" hreflang="en" href="https://forstburn.github.io/Guitar-3D/">
 <link rel="alternate" hreflang="fa" href="https://forstburn.github.io/Guitar-3D/">
 <link rel="alternate" hreflang="x-default" href="https://forstburn.github.io/Guitar-3D/">
 <link rel="manifest" href="manifest.json">
@@ -25,13 +26,13 @@
 <link rel="preload" as="image" href="logo-mark.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guitar 3D">
-<meta property="og:title" content="Guitar 3D | دنیای گیتار در سه بُعد">
-<meta property="og:description" content="گیتار را بچرخانید، رنگش را عوض کنید، سیم‌هایش را بنوازید. تیونر، آکورد، مترونوم و آزمون.">
+<meta property="og:title" content="Guitar 3D | Interactive guitars in 3D">
+<meta property="og:description" content="Explore interactive 3D guitars, tune with your microphone, learn chords and practice with a metronome and quiz.">
 <meta property="og:url" content="https://forstburn.github.io/Guitar-3D/">
 <meta property="og:image" content="https://forstburn.github.io/Guitar-3D/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="گیتار سه‌بعدی Guitar 3D">
-<meta property="og:locale" content="fa_IR">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guitar 3D | دنیای گیتار در سه بُعد">
 <meta name="twitter:description" content="سایت سه‌بعدی تعاملی گیتار با تیونر، آکورد و مترونوم">
@@ -49,7 +50,7 @@
   {"@type":"Question","name":"آیا استفاده از Guitar 3D رایگان است؟","acceptedAnswer":{"@type":"Answer","text":"بله، تمام امکانات سایت شامل نمایش سه‌بعدی، تیونر، آکوردها و مترونوم کاملاً رایگان و بدون نیاز به نصب است."}}]}
 ]}
 </script>
-<title>Guitar 3D | آموزش گیتار سه‌بعدی، تیونر آنلاین، آکورد و مترونوم رایگان</title>
+<title>Guitar 3D | Interactive 3D Guitar, Tuner, Chords &amp; Metronome</title>
 <style>
   @font-face{font-family:'Estedad';src:url('fonts/Estedad.woff2') format('woff2-variations'),url('fonts/Estedad.woff2') format('woff2');font-weight:100 900;font-display:swap}
   @font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn.woff2') format('woff2-variations'),url('fonts/Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -954,9 +955,37 @@
   main>section:nth-of-type(even)::after{border-radius:inherit}
   main>section:nth-of-type(even)>h2,main>section:nth-of-type(even)>.sub{text-align:center;margin-inline:auto}
   @media(max-width:900px){main>section:nth-of-type(even){width:calc(100% - 16px);border-radius:28px;margin:18px auto}}
+  /* Final overrides for the English-first, routed layout */
+  body::after{background:radial-gradient(ellipse at 50% 5%,rgba(108,125,179,.16),transparent 42%),linear-gradient(145deg,#090f1d 0%,#111827 48%,#10152a 100%)}
+  #hero{min-height:100svh;background:radial-gradient(ellipse at 50% 82%,rgba(19,155,168,.24),transparent 48%),linear-gradient(135deg,rgba(8,15,29,.92),rgba(17,26,47,.88));overflow:hidden}
+  #hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,24,.22),transparent 45%,rgba(7,12,24,.2)),radial-gradient(ellipse at 50% 50%,transparent 20%,rgba(4,8,18,.28));pointer-events:none}
+  .hero-text{z-index:3;max-width:510px;padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:26px;background:rgba(9,15,28,.32);backdrop-filter:blur(12px);box-shadow:0 28px 80px rgba(0,0,0,.24)}
+  .hero-text h1{color:#fff;-webkit-text-fill-color:#fff;background:none}
+  .hero-text h1 span{background:linear-gradient(100deg,#74e2df,#bba7ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-text p{color:#d8e1ef}
+  section{display:none;min-height:calc(100svh - 76px);padding-top:120px;padding-bottom:90px;scroll-margin-top:72px}
+  body[data-view="types"] #types,body[data-view="parts"] #parts,body[data-view="history"] #history,body[data-view="tuner"] #tuner,body[data-view="chords"] #chords,body[data-view="metro"] #metro,body[data-view="quiz"] #quiz,body[data-view="leaders"] #leaders,body[data-view="gallery"] #gallery,body[data-view="prizes"] #prizes,body[data-view="faq"] #faq,body[data-view="poll"] #poll{display:block;animation:sectionIn .45s ease both}
+  body[data-view="hero"] #heroTrack{display:block}
+  body[data-view="hero"] section,body[data-view="hero"] footer{display:none}
+  body:not([data-view="hero"]) #heroTrack,body:not([data-view="hero"]) .notes{display:none}
+  body:not([data-view="hero"]) footer{display:block}
+  @keyframes sectionIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  nav{padding:10px clamp(14px,3vw,42px);background:rgba(249,251,255,.88);backdrop-filter:blur(22px) saturate(150%);box-shadow:0 8px 30px rgba(25,38,65,.06)}
+  .mega{max-height:min(70vh,620px);overflow:auto}.langMenu{min-width:172px}
+  footer{display:none;padding:34px clamp(16px,5vw,64px) 24px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px)}
+  .fbottom{border-top:1px solid var(--border);padding-top:20px;margin-top:24px}
+  .fcredit{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+  .fcredit b{color:var(--text);font-size:13px}.ftech{margin-top:8px}
+  html[dir="ltr"] body,html[dir="ltr"] button,html[dir="ltr"] input,html[dir="ltr"] select{font-family:var(--en-font)}
+  html[dir="ltr"] .hero-text{left:6%;right:auto;text-align:left}html[dir="ltr"] .panel{left:auto;right:24px}
+  html[dir="ltr"] .timeline{padding-right:0;padding-left:30px;border-right:0;border-left:2px solid rgba(14,165,183,.35)}
+  html[dir="ltr"] .tl{padding-right:0;padding-left:20px}html[dir="ltr"] .tl::before{right:auto;left:-37px}
+  html[dir="ltr"] .part-list button{text-align:left}html[dir="ltr"] .chord-box .d h4{text-align:left}
+  html[dir="ltr"] .umenu{left:auto;right:12px}
+  @media(max-width:900px){section{min-height:calc(100svh - 62px);padding-top:92px}html[dir="ltr"] .hero-text{left:5%;right:5%;text-align:center}}
 </style>
 </head>
-<body>
+<body data-view="hero">
 
 <div id="preload" role="status" aria-live="polite">
   <div class="pl-glow"></div>
@@ -969,7 +998,7 @@
 /* preloader: builds a thick 3D music note out of stacked SVG layers (pure CSS 3D, keeps spinning while the heavy scene builds) */
 (function(){
   var d=document,h=d.documentElement,pl=d.getElementById('preload'); if(!pl) return; h.classList.add('is-loading');
-  var en=false; try{ en=localStorage.getItem('g3d_lang')==='en'; }catch(e){}
+  var en=true; try{ en=localStorage.getItem('g3d_lang')!=='fa'; }catch(e){}
   if(en){ var tx=d.getElementById('plTxt'); if(tx) tx.textContent='Loading…'; }
   var svg='<svg viewBox="0 0 120 140" aria-hidden="true"><ellipse cx="30" cy="112" rx="19" ry="13.5" transform="rotate(-24 30 112)"/><ellipse cx="92" cy="100" rx="19" ry="13.5" transform="rotate(-24 92 100)"/><rect x="44" y="26" width="7" height="86"/><rect x="106" y="14" width="7" height="86"/><polygon points="44,26 113,12 113,36 44,50"/></svg>';
   var n=d.getElementById('plNote'), N=18;
@@ -993,7 +1022,7 @@
   <div class="navR"><div class="authbar" id="authbar"></div>
   <button class="menuBtn" id="menuBtn" aria-label="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i="menu">بخش‌ها</span></button>
   <div class="langWrap"><button class="langBtn" id="langBtn" aria-label="language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b id="langCur">FA</b></button>
-    <div class="langMenu" id="langMenu"><button data-lang="fa">🇮🇷 فارسی</button><button data-lang="en">🇬🇧 English</button></div></div></div>
+    <div class="langMenu" id="langMenu"><button data-lang="en">🇬🇧 English</button><button data-lang="fa">🇮🇷 فارسی</button><button data-lang="de">🇩🇪 Deutsch</button><button data-lang="es">🇪🇸 Español</button><button data-lang="fr">🇫🇷 Français</button></div></div></div>
   <div class="umenu" id="umenu"></div>
   <ul id="navList">
     <li><a href="#hero" data-i="s0">نمایش سه‌بعدی</a></li>
@@ -1383,9 +1412,8 @@
     </div>
   </div>
   <div class="fbottom">
-    <div class="fcredit"><b>Designed &amp; Developed by Amir Mohammad Fallah</b><span data-i="s138">طراحی و توسعه: امیرمحمد فلاح · © 2026</span></div>
-    <div class="fcredit2"><span class="credit2" data-i="dbg">دیباگر: امیرعلی فلاح</span><span class="credit2" style="direction:ltr">Debugger: Amir Ali Fallah</span></div>
-    <div class="ftech" data-i="s139">ساخته‌شده با Three.js و Web Audio API · تمام صداها به‌صورت سنتزشده در مرورگر تولید می‌شوند 🎸</div>
+    <div class="fcredit"><b>Designed &amp; Developed by Amir Mohammad Fallah</b><span>© 2026 Guitar 3D</span></div>
+    <div class="ftech" data-i="s139">Built with Three.js and Web Audio API · All sounds are synthesized in your browser 🎸</div>
   </div>
 </footer>
 
@@ -1415,11 +1443,19 @@ Object.assign(I18N_FA,{"s16b": "پیکربندی", "pt1": "🎨 ظاهر", "pt2"
 Object.assign(I18N_EN,{"s16b": "Setup", "pt1": "🎨 Look", "pt2": "💡 Scene", "pt3": "👁 View", "micStart": "🎤 Turn on microphone tuner", "micStop": "⏹ Turn off microphone", "micHint": "Turn on the microphone and pluck a string", "micListen": "Listening... pluck a string", "micOk": "✅ In tune!", "micFlat": "Slightly flat ↑ tighten", "micSharp": "Slightly sharp ↓ loosen", "micDenied": "Microphone access was denied", "tunRef": "Reference notes (click to hear)", "tipT": "Tips", "tip1": "Always tune up to the note (go slightly below, then raise) so the tuning holds.", "tip2": "New strings stretch; after changing them, retune several times.", "tip3": "A green needle means less than 5 cents off — perfectly in tune.", "tload": "View in the 3D viewer ↑", "tload3d": "Coming soon in 3D", "s69": "Tune live with your phone or laptop microphone, or click any string to hear its reference note.", "s63": "Click a part in the list or on the diagram; it is highlighted on the diagram and on the 3D model above."});
 Object.assign(I18N_FA,{"tFlam": "فلامنکو", "t12": "۱۲ سیم", "pollQ": "از سایت راضی هستین؟", "pollSub": "نظر شما به بهتر شدن Guitar 3D کمک می‌کند. نتیجه همگانی و زنده است.", "pollYes": "بله، عالیه", "pollOk": "خوبه، ولی می‌تونه بهتر شه", "pollNo": "نه، راضی نیستم", "pollTotal": "مجموع آرا:", "pollThanks": "ممنون از نظرتان!", "didYouKnow": "می‌دانستید؟", "mhint": "👆 بچرخانید · دو انگشت = زوم", "errRate": "تلاش‌های زیاد؛ یک دقیقه صبر کنید", "errEmailFmt": "ایمیل معتبر نیست", "errNameFmt": "نام باید ۲ تا ۲۴ حرف باشد (حروف، عدد، فاصله، خط تیره)", "errPassWeak": "رمز باید حداقل یک حرف و یک عدد داشته باشد", "errNameTaken": "این نام قبلاً استفاده شده است؛ نام دیگری انتخاب کنید", "checking": "در حال بررسی نام...", "s67": "یک سفر ۳۰۰۰ ساله در ۱۰ ایستگاه — کارت‌ها را ورق بزنید و در هر ایستگاه یک «می‌دانستید؟» بخوانید."});
 Object.assign(I18N_EN,{"tFlam": "Flamenco", "t12": "12-string", "pollQ": "Are you happy with the site?", "pollSub": "Your feedback helps make Guitar 3D better. Results are public and live.", "pollYes": "Yes, it's great", "pollOk": "Good, but could be better", "pollNo": "No, not satisfied", "pollTotal": "Total votes:", "pollThanks": "Thanks for your feedback!", "didYouKnow": "Did you know?", "mhint": "👆 drag to rotate · pinch to zoom", "errRate": "Too many attempts; wait a minute", "errEmailFmt": "Invalid email address", "errNameFmt": "Name must be 2–24 characters (letters, digits, space, dash)", "errPassWeak": "Password needs at least one letter and one digit", "errNameTaken": "This name is already taken; choose another", "checking": "Checking name...", "s67": "A 3,000-year journey in 10 stops — swipe the cards and read a \"Did you know?\" at each one."});
-let LANG=['fa','en'].includes(localStorage.getItem('g3d_lang'))?localStorage.getItem('g3d_lang'):'fa';
-function T(k){ const d=LANG==='en'?I18N_EN:I18N_FA; return d[k]??I18N_FA[k]??k; }
+const I18N_DE={s0:'3D-Ansicht',s1:'Gitarrentypen',s2:'Anatomie',s3:'Geschichte',s4:'Stimmgerät',s5:'Akkorde',s6:'Metronom',s7:'Quiz',s8:'Bestenliste',s9:'Preise',s10:'FAQ',s11:'Profil',menu:'Bereiche',s13:'Die Welt der <span>Gitarre</span><br>in 3D',s14:'Drehe die Gitarre, ändere ihre Farbe, zupfe die Saiten und entdecke das beliebteste Instrument der Welt.',s15:'Jetzt entdecken ↓',s48:'Gitarren<span>typen</span>',s49:'Jede Gitarre hat ihren eigenen Klang. Lerne die Gitarrenfamilie kennen.',s62:'Gitarren<span>anatomie</span>',s63:'Wähle ein Bauteil aus und sieh es im 3D-Modell hervorgehoben.',s66:'Gitarren<span>geschichte</span>',s68:'Audio-<span>Stimmgerät</span>',s69:'Klicke auf eine Saite, um den Referenzton zu hören, oder stimme live mit dem Mikrofon.',s70:'Akkord-<span>bibliothek</span>',s71:'Akkorddiagramme mit Griffen und Wiedergabe.',s73:'Metronom',s93:'Gitarren<span>quiz</span>',s95:'<span>Bestenliste</span>',s99:'Stil-<span>galerie</span>',s101:'Quiz-<span>preise</span>',s110:'Häufige <span>Fragen</span>',s111:'Kurze Antworten auf häufige Fragen zur Gitarre.',s138:'Entworfen und entwickelt von Amir Mohammad Fallah · © 2026',s139:'Mit Three.js und Web Audio API erstellt · Alle Klänge entstehen in deinem Browser 🎸',title:'Guitar 3D | Interaktive 3D-Gitarre, Stimmgerät, Akkorde und Metronom'};
+const I18N_ES={s0:'Vista 3D',s1:'Tipos de guitarra',s2:'Anatomía',s3:'Historia',s4:'Afinador',s5:'Acordes',s6:'Metrónomo',s7:'Cuestionario',s8:'Clasificación',s9:'Premios',s10:'Preguntas',s11:'Perfil',menu:'Secciones',s13:'El mundo de la <span>guitarra</span><br>en 3D',s14:'Gira la guitarra, cambia su color, toca sus cuerdas y descubre el instrumento más popular del mundo.',s15:'Empezar a explorar ↓',s48:'Tipos de <span>guitarra</span>',s49:'Cada guitarra tiene su propia voz. Conoce la familia de guitarras.',s62:'Anatomía de la <span>guitarra</span>',s63:'Elige una pieza para verla resaltada en el modelo 3D.',s66:'Historia de la <span>guitarra</span>',s68:'Afinador de <span>audio</span>',s69:'Pulsa una cuerda para escuchar la nota de referencia o afina en directo con el micrófono.',s70:'Biblioteca de <span>acordes</span>',s71:'Diagramas de acordes con digitación y reproducción.',s73:'Metrónomo',s93:'Cuestionario de <span>guitarra</span>',s95:'<span>Clasificación</span>',s99:'Galería de <span>estilos</span>',s101:'Premios del <span>cuestionario</span>',s110:'Preguntas <span>frecuentes</span>',s111:'Respuestas breves a las dudas más comunes sobre la guitarra.',s138:'Diseñado y desarrollado por Amir Mohammad Fallah · © 2026',s139:'Hecho con Three.js y Web Audio API · Todos los sonidos se sintetizan en tu navegador 🎸',title:'Guitar 3D | Guitarra 3D interactiva, afinador, acordes y metrónomo'};
+const I18N_FR={s0:'Vue 3D',s1:'Types de guitare',s2:'Anatomie',s3:'Histoire',s4:'Accordeur',s5:'Accords',s6:'Métronome',s7:'Quiz',s8:'Classement',s9:'Récompenses',s10:'FAQ',s11:'Profil',menu:'Sections',s13:'Le monde de la <span>guitare</span><br>en 3D',s14:'Faites tourner la guitare, changez sa couleur, pincez ses cordes et découvrez l’instrument le plus populaire au monde.',s15:'Explorer ↓',s48:'Types de <span>guitare</span>',s49:'Chaque guitare a sa propre voix. Découvrez la famille des guitares.',s62:'Anatomie de la <span>guitare</span>',s63:'Choisissez une pièce pour la voir mise en évidence sur le modèle 3D.',s66:'Histoire de la <span>guitare</span>',s68:'Accordeur <span>audio</span>',s69:'Cliquez sur une corde pour entendre la note de référence ou accordez en direct avec le micro.',s70:'Bibliothèque d’<span>accords</span>',s71:'Diagrammes d’accords avec doigtés et lecture audio.',s73:'Métronome',s93:'Quiz <span>guitare</span>',s95:'<span>Classement</span>',s99:'Galerie de <span>styles</span>',s101:'Récompenses du <span>quiz</span>',s110:'Questions <span>fréquentes</span>',s111:'Des réponses courtes aux questions courantes sur la guitare.',s138:'Conçu et développé par Amir Mohammad Fallah · © 2026',s139:'Créé avec Three.js et Web Audio API · Tous les sons sont synthétisés dans votre navigateur 🎸',title:'Guitar 3D | Guitare 3D interactive, accordeur, accords et métronome'};
+const LANGS=['en','fa','de','es','fr'];
+let LANG=LANGS.includes(localStorage.getItem('g3d_lang'))?localStorage.getItem('g3d_lang'):'en';
+function T(k){ const d=LANG==='fa'?I18N_FA:LANG==='de'?I18N_DE:LANG==='es'?I18N_ES:LANG==='fr'?I18N_FR:I18N_EN; return d[k]??I18N_EN[k]??I18N_FA[k]??k; }
 function LVL(v){ return ({'مبتدی':T('lv_b'),'متوسط':T('lv_i'),'پیشرفته':T('lv_a')})[v]||v; }
-const NAV_ITEMS=[['#hero','🎸','s0'],['#types','🎼','s1'],['#parts','🔧','s2'],['#history','📜','s3'],['#tuner','🎚️','s4'],['#chords','🎵','s5'],['#metro','⏱️','s6'],['#quiz','🧠','s7'],['#leaders','🏆','s8'],['#gallery','🖼️','s99'],['#prizes','🎁','s9'],['#faq','❓','s10']];
-function applyLang(){ document.documentElement.lang=LANG; document.documentElement.dir=LANG==='en'?'ltr':'rtl'; document.title=T('title'); document.getElementById('langCur').textContent=LANG.toUpperCase(); document.querySelectorAll('.langMenu button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+Object.assign(I18N_EN,{s140:'Feedback'});Object.assign(I18N_FA,{s140:'بازخورد'});Object.assign(I18N_DE,{s140:'Feedback'});Object.assign(I18N_ES,{s140:'Opinión'});Object.assign(I18N_FR,{s140:'Avis'});
+const NAV_ITEMS=[['#hero','🎸','s0'],['#types','🎼','s1'],['#parts','🔧','s2'],['#history','📜','s3'],['#tuner','🎚️','s4'],['#chords','🎵','s5'],['#metro','⏱️','s6'],['#quiz','🧠','s7'],['#leaders','🏆','s8'],['#gallery','🖼️','s99'],['#prizes','🎁','s9'],['#poll','💬','s140'],['#faq','❓','s10']];
+const ROUTES=new Set(['hero','types','parts','history','tuner','chords','metro','quiz','leaders','gallery','prizes','faq','poll']);
+function syncRoute(){const id=location.hash.slice(1)||'hero',view=ROUTES.has(id)?id:'hero';document.body.dataset.view=view;document.querySelectorAll('#mega a,#dock a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));window.scrollTo({top:0,behavior:'smooth'});}
+window.addEventListener('hashchange',syncRoute);
+function applyLang(){ document.documentElement.lang=LANG; document.documentElement.dir=LANG==='fa'?'rtl':'ltr'; document.title=T('title'); document.getElementById('langCur').textContent=LANG.toUpperCase(); document.querySelectorAll('.langMenu button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
   document.querySelectorAll('[data-i]').forEach(el=>{ const v=T(el.dataset.i); if(el.innerHTML!==v) el.innerHTML=v; });
   document.querySelectorAll('[data-it]').forEach(el=>{ el.textContent=T(el.dataset.it).replace(/<[^>]+>/g,''); });
   document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=T(el.dataset.ph));
@@ -1433,14 +1469,15 @@ function applyLang(){ document.documentElement.lang=LANG; document.documentEleme
   if(typeof renderTuner==='function') renderTuner();
   if(typeof renderQ==='function'&&qi<QUIZ.length) renderQ();
   if(typeof renderAuth==='function'){ renderAuth(); renderLeaderboard(); }
-  if(typeof labelEls!=='undefined'){ const LBL_EN={headstock:'Headstock',tuners:'Tuners',nut:'Nut',fretboard:'Fretboard',frets:'Frets',body:'Body',soundhole:'Sound hole',bridge:'Bridge',pickups:'Pickups',strings:'Strings',pickguard:'Pickguard',knobs:'Volume & tone',neck:'Neck'}; for(const k in labelEls) labelEls[k].textContent=LANG==='en'?(LBL_EN[k]||k):labelDefs[k]; }
-  const gal=document.getElementById('gal'); if(gal&&typeof GAL!=='undefined') gal.querySelectorAll('.g').forEach((d,i)=>{ const s=d.querySelector('small'); if(s) s.textContent=LANG==='en'?GAL[i][6]:GAL[i][5]; const em=d.querySelector('em'); if(em) em.textContent=LANG==='en'?'Load in 3D':'بارگذاری در ۳D'; });
+  if(typeof labelEls!=='undefined'){ const LBL_EN={headstock:'Headstock',tuners:'Tuners',nut:'Nut',fretboard:'Fretboard',frets:'Frets',body:'Body',soundhole:'Sound hole',bridge:'Bridge',pickups:'Pickups',strings:'Strings',pickguard:'Pickguard',knobs:'Volume & tone',neck:'Neck'}; for(const k in labelEls) labelEls[k].textContent=LANG==='fa'?labelDefs[k]:(LBL_EN[k]||k); }
+  const gal=document.getElementById('gal'); if(gal&&typeof GAL!=='undefined') gal.querySelectorAll('.g').forEach((d,i)=>{ const s=d.querySelector('small'); if(s) s.textContent=LANG==='fa'?GAL[i][5]:GAL[i][6]; const em=d.querySelector('em'); if(em) em.textContent=LANG==='fa'?'بارگذاری در ۳D':'Load in 3D'; });
   const mb=document.getElementById('metroBtn'); if(mb&&typeof metroOn!=='undefined') mb.textContent=metroOn?T('stop'):T('s75'); }
 document.getElementById('langBtn').onclick=e=>{ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); };
 document.querySelectorAll('.langMenu button').forEach(b=>b.onclick=()=>{ LANG=b.dataset.lang; localStorage.setItem('g3d_lang',LANG); document.getElementById('langMenu').classList.remove('open'); applyLang(); });
 document.getElementById('menuBtn').onclick=e=>{ e.stopPropagation(); document.getElementById('mega').classList.toggle('open'); };
 document.addEventListener('click',e=>{ if(!e.target.closest('#mega,#menuBtn')) document.getElementById('mega').classList.remove('open'); if(!e.target.closest('#langMenu,#langBtn')) document.getElementById('langMenu').classList.remove('open'); });
-document.documentElement.lang=LANG; document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+document.documentElement.lang=LANG; document.documentElement.dir=LANG==='fa'?'rtl':'ltr';
+syncRoute();
 
 /* ================= AUDIO (Karplus-Strong string synth) ================= */
 let actx;
@@ -1806,7 +1843,7 @@ const chEl=document.createElement('div'); chEl.id='chapters'; chEl.setAttribute(
 chEl.innerHTML='<div class="cc"><small></small><b></b><p></p><div class="rail"><i></i><i></i><i></i><i></i></div></div>'; hero.appendChild(chEl);
 const chCC=chEl.firstChild, chS=chEl.querySelector('small'), chB=chEl.querySelector('b'), chP=chEl.querySelector('p'), chR=[...chEl.querySelectorAll('.rail i')];
 let curCh=-1, lastLang=LANG, spT=0, sp=0, cineOn=false, lastEx=-1;
-function showChapter(n){ if(n===curCh) return; const prev=curCh; curCh=n; if(n<0){ chEl.classList.remove('on'); return; } const c=CHAPTERS[n], d=LANG==='en'?c.en:c.fa; chS.textContent='0'+(n+1)+' / 0'+CHAPTERS.length; chB.textContent=d[0]; chP.textContent=d[1]; chEl.classList.add('on'); if(prev>=0&&chCC.animate) chCC.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.22,.8,.2,1)'}); }
+function showChapter(n){ if(n===curCh) return; const prev=curCh; curCh=n; if(n<0){ chEl.classList.remove('on'); return; } const c=CHAPTERS[n], d=LANG==='fa'?c.fa:c.en; chS.textContent='0'+(n+1)+' / 0'+CHAPTERS.length; chB.textContent=d[0]; chP.textContent=d[1]; chEl.classList.add('on'); if(prev>=0&&chCC.animate) chCC.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.22,.8,.2,1)'}); }
 function readScroll(){ if(!heroTrack||REDUCED){ spT=0; return; } const r=heroTrack.getBoundingClientRect(), span=r.height-hero.offsetHeight; spT=span>0?Math.min(1,Math.max(0,-r.top/span)):0; }
 addEventListener('scroll',readScroll,{passive:true}); addEventListener('resize',readScroll); readScroll();
 function scrollCine(dt){
@@ -1868,7 +1905,7 @@ const PARTS=[
 ];
 const partList=document.getElementById('partList'), partInfo=document.getElementById('partInfo');
 const PARTS_EN={headstock:['Headstock','The top of the guitar where the tuning machines sit. Its shape is part of every brand\'s identity, e.g. Fender\'s 6-in-line or Gibson\'s 3+3.'],tuners:['Tuning Machines','Geared mechanisms that change string tension and therefore pitch. Gear ratios are usually 14:1 to 18:1.'],nut:['Nut','A small piece of bone, plastic or graphite that spaces the strings at the top of the neck and marks one end of the vibrating length.'],neck:['Neck','The long, slim part the fretting hand travels along. Inside is usually a truss rod for adjusting the curvature.'],fretboard:['Fretboard','The wooden layer on the neck, usually rosewood, ebony or maple, that holds the frets.'],frets:['Frets','Metal strips dividing the neck into semitones. Their spacing follows the ratio 2^(1/12); the 12th fret is exactly halfway along the string.'],body:['Body','The largest part. On an acoustic, the hollow sound box amplifies the sound; on an electric it is solid and shapes sustain and tone.'],soundhole:['Sound Hole','The round opening in an acoustic top that projects air from the sound box and adds volume. It is decorated with a rosette.'],bridge:['Bridge','Where the strings attach to the body and transfer vibration to the top. On electrics it can be fixed or a tremolo (e.g. Floyd Rose).'],pickups:['Pickups','Magnets and coils on an electric guitar that turn steel-string vibration into an electrical signal. Two main types: single-coil (clear) and humbucker (fat, noise-free).'],strings:['Strings','The main sound source. Steel, nickel or bronze for acoustics and electrics, nylon for classical. Gauge affects tone and playability.'],pickguard:['Pickguard','A plastic plate protecting the body from pick scratches. On electrics it often carries the electronics too.']};
-function partName(p){ return LANG==='en'?PARTS_EN[p[0]][0]:p[1]; } function partDesc(p){ return LANG==='en'?PARTS_EN[p[0]][1]:p[2]; }
+function partName(p){ return LANG==='fa'?p[1]:PARTS_EN[p[0]][0]; } function partDesc(p){ return LANG==='fa'?p[2]:PARTS_EN[p[0]][1]; }
 let curPart=null;
 const ANAT_PINS=[['headstock',195,45,'r'],['tuners',232,88,'r'],['nut',195,150,'l'],['neck',170,300,'l'],['fretboard',210,340,'r'],['frets',195,430,'l'],['body',110,700,'l'],['soundhole',195,600,'l'],['pickguard',258,645,'r'],['bridge',195,722,'r'],['strings',195,505,'r'],['pickups',283,560,'r']];
 const ANAT_SVG=ANAT_PINS.map(([k,x,y,side],i)=>{ const isE=k==='pickups'; return `<g class="pin ${isE?'dim':''}" data-k="${k}" transform="translate(${x} ${y})"><line class="ln" x1="0" y1="0" x2="${side==='r'?60:-60}" y2="0"/><circle class="dot" r="6"/><circle class="ring" r="11"/><g transform="translate(${side==='r'?60:-60} 0)"><circle class="num" r="13"/><text dy="4.5" text-anchor="middle">${i+1}</text></g></g>`; }).join('');
@@ -1889,7 +1926,7 @@ const TYPES=[
  {k:'twelve',ic:'🎶',fa:['گیتار ۱۲ سیم','۶ جفت سیم · صدای کُرال','هر سیم یک جفت دارد؛ چهار سیم بم با اکتاو بالاتر و دو سیم زیر به‌صورت یونیسون. نتیجه صدایی غنی، درخشان و کُرال‌مانند است که در آهنگ‌های The Byrds، Led Zeppelin و Eagles شنیده می‌شود. کوک کردن آن دقت بیشتری می‌خواهد.',['سیم','۱۲ (۶ جفت)'],['کشش','بسیار زیاد'],['هدستاک','۶+۶'],['کاربرد','ریتم و استرام'],['فولک راک','بالاد']]  ,en:['12-String Guitar','6 string pairs · chorus sound','Every string has a twin: the four low pairs are tuned in octaves and the two high pairs in unison. The result is a rich, shimmering, chorus-like sound heard on records by The Byrds, Led Zeppelin and Eagles. Tuning takes a bit more care.',['Strings','12 (6 pairs)'],['Tension','very high'],['Headstock','6+6'],['Use','rhythm & strumming'],['Folk rock','Ballads']]},
  {k:'flamenco',ic:'🌵',fa:['گیتار فلامنکو','سبک‌تر · صدای کوبنده','ظاهراً شبیه کلاسیک اما با بدنه نازک‌تر و سبک‌تر (معمولاً سرو)، اکشن بسیار پایین و صدایی تیز، سریع و کوبنده که زود خاموش می‌شود. صفحه محافظ شفاف (Golpeador) برای ضربات ریتمیک انگشت روی بدنه نصب می‌شود.',['سیم','۶ نایلونی'],['چوب','سرو / کاج'],['اکشن','خیلی پایین'],['ویژگی','Golpeador'],['فلامنکو','رومبا']],en:['Flamenco Guitar','Lighter · percussive voice','Looks like a classical but with a thinner, lighter body (usually cypress), very low action and a sharp, fast, percussive sound that decays quickly. A clear tap plate (golpeador) protects the top from rhythmic finger taps.',['Strings','6 nylon'],['Wood','cypress / spruce'],['Action','very low'],['Feature','Golpeador'],['Flamenco','Rumba']]},
 ];
-function renderTypeCards(){ const box=document.getElementById('typeCards'); box.innerHTML=TYPES.map(t=>{ const d=LANG==='en'?t.en:t.fa; const specs=d.slice(3,7).map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join(''); const tags=d[7].map(x=>`<span>${x}</span>`).join(''); return `<article class="tcard reveal in"><div class="th"><div class="ic">${t.ic}</div><div><h4>${d[0]}</h4><small>${d[1]}</small></div></div><p>${d[2]}</p><div class="specs">${specs}</div><div class="tags">${tags}</div><button class="tload" data-k="${t.k||''}" ${t.k?'':'disabled'}>${t.k?T('tload'):T('tload3d')}</button></article>`; }).join('');
+function renderTypeCards(){ const box=document.getElementById('typeCards'); box.innerHTML=TYPES.map(t=>{ const d=LANG==='fa'?t.fa:t.en; const specs=d.slice(3,7).map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join(''); const tags=d[7].map(x=>`<span>${x}</span>`).join(''); return `<article class="tcard reveal in"><div class="th"><div class="ic">${t.ic}</div><div><h4>${d[0]}</h4><small>${d[1]}</small></div></div><p>${d[2]}</p><div class="specs">${specs}</div><div class="tags">${tags}</div><button class="tload" data-k="${t.k||''}" ${t.k?'':'disabled'}>${t.k?T('tload'):T('tload3d')}</button></article>`; }).join('');
   box.querySelectorAll('.tload[data-k]').forEach(b=>{ if(!b.dataset.k) return; b.onclick=()=>{ setActive('#typeBtns','t',b.dataset.k); buildGuitar(b.dataset.k); scrollTo({top:0,behavior:'smooth'}); }; }); }
 renderTypeCards();
 
@@ -1931,7 +1968,7 @@ renderMtStrings();
 function micTick(){ micRAF=requestAnimationFrame(micTick); micAn.getFloatTimeDomainData(micBuf); const f=autoCorr(micBuf,ac().sampleRate); const el=document.querySelector('.mic-tuner');
   if(f<40||f>1500){ if(performance.now()-holdT>800){ el.classList.remove('intune','flat','sharp'); document.getElementById('micStatus').textContent=T('micListen'); } return; }
   holdT=performance.now(); const midi=69+12*Math.log2(f/440); const n=Math.round(midi); let cents=(midi-n)*100; smoothC=smoothC*.6+cents*.4; cents=smoothC;
-  document.getElementById('mtName').textContent=(LANG==='en'?NOTE_NAMES[n%12]:NOTE_FA[n%12]); document.getElementById('mtOct').textContent=Math.floor(n/12)-1; document.getElementById('mtFreq').textContent=f.toFixed(1)+' Hz'; document.getElementById('mtCents').textContent=(cents>0?'+':'')+cents.toFixed(0)+' ¢';
+  document.getElementById('mtName').textContent=(LANG==='fa'?NOTE_FA[n%12]:NOTE_NAMES[n%12]); document.getElementById('mtOct').textContent=Math.floor(n/12)-1; document.getElementById('mtFreq').textContent=f.toFixed(1)+' Hz'; document.getElementById('mtCents').textContent=(cents>0?'+':'')+cents.toFixed(0)+' ¢';
   document.getElementById('mtNeedle').style.transform=`translateX(-50%) rotate(${Math.max(-50,Math.min(50,cents))*0.9}deg)`;
   const ok=Math.abs(cents)<5; el.classList.toggle('intune',ok); el.classList.toggle('flat',!ok&&cents<0); el.classList.toggle('sharp',!ok&&cents>0);
   document.getElementById('micStatus').textContent=ok?T('micOk'):(cents<0?T('micFlat'):T('micSharp'));
@@ -1948,10 +1985,10 @@ const CHORD_CATS={major:['ماژور','Major'],minor:['مینور','Minor'],seve
 const PROGS=[['pop','I–V–vi–IV (پاپ)','I–V–vi–IV (Pop)',['C','G','Am','F']],['blues','بلوز ۱۲ میزانی','12-bar blues',['E7','A7','B7']],['folk','فولک کلاسیک','Classic folk',['G','C','D']],['sad','بالاد احساسی','Emotional ballad',['Am','F','C','G']],['fifties','دهه پنجاه','50s progression',['C','Am','F','G']],['rock','راک','Rock',['E5','A5','D5']],['dream','رؤیایی','Dreamy',['Cmaj7','Fmaj7','Em7','Am7']],['dsus','ر با ساس','D with sus',['D','Dsus4','D','Dsus2']]];
 let curCat='major', curChord='C';
 const cNav=document.getElementById('chordNav'), cCats=document.getElementById('chordCats');
-function renderCats(){ cCats.innerHTML=''; Object.keys(CHORD_CATS).forEach(k=>{ const b=document.createElement('button'); b.textContent=CHORD_CATS[k][LANG==='en'?1:0]; b.className=k===curCat?'active':''; b.onclick=()=>{curCat=k; const first=CHORDS.find(c=>c.cat===k); curChord=first.n; renderCats(); drawChord();}; cCats.appendChild(b); });
+function renderCats(){ cCats.innerHTML=''; Object.keys(CHORD_CATS).forEach(k=>{ const b=document.createElement('button'); b.textContent=CHORD_CATS[k][LANG==='fa'?0:1]; b.className=k===curCat?'active':''; b.onclick=()=>{curCat=k; const first=CHORDS.find(c=>c.cat===k); curChord=first.n; renderCats(); drawChord();}; cCats.appendChild(b); });
   cNav.innerHTML=''; CHORDS.filter(c=>c.cat===curCat).forEach(c=>{const b=document.createElement('button'); b.textContent=c.n; b.className=c.n===curChord?'active':''; b.onclick=()=>{curChord=c.n;drawChord();}; cNav.appendChild(b);}); }
 function chordObj(){ return CHORDS.find(c=>c.n===curChord); }
-function drawChord(){ document.querySelectorAll('#chordNav button').forEach(b=>b.classList.toggle('active',b.textContent===curChord)); const c=chordObj(); document.getElementById('chordName').textContent=c.n; document.getElementById('chordDesc').textContent=LANG==='en'?c.en:c.fa;
+function drawChord(){ document.querySelectorAll('#chordNav button').forEach(b=>b.classList.toggle('active',b.textContent===curChord)); const c=chordObj(); document.getElementById('chordName').textContent=c.n; document.getElementById('chordDesc').textContent=LANG==='fa'?c.fa:c.en;
   const strs=c.f.filter(f=>f>=0).length, fingers=new Set(c.fg.filter(x=>x>0)).size, barre=c.fg.filter((x,i)=>x===1&&c.f[i]>0).length>=3;
   document.getElementById('chordMeta').innerHTML=[T('m_strings')+': '+strs, T('m_fingers')+': '+fingers, barre?T('m_barre'):T('m_open'), c.base>1?(T('m_fret')+' '+c.base):''].filter(Boolean).map(x=>'<span>'+x+'</span>').join('');
   document.getElementById('chordNotes').innerHTML=c.f.map((f,i)=>f<0?'<span class="x">✕</span>':'<span>'+NOTE_NAMES[(openMidi.acoustic[i]+f)%12]+'</span>').join('');
@@ -1968,7 +2005,7 @@ function drawChord(){ document.querySelectorAll('#chordNav button').forEach(b=>b
 function playChord(arp){ const c=chordObj(); let k=0; c.f.forEach((f,i)=>{ if(f>=0){ pluck(noteFreq(openMidi.acoustic[i]+f),k*(arp?.22:.06),3,.4); if(strings[i]&&currentType!=='bass') setTimeout(()=>strings[i].userData.vib=1,k*(arp?220:60)); k++; } }); }
 document.getElementById('chordPlay').onclick=()=>playChord(false);
 document.getElementById('chordArp').onclick=()=>playChord(true);
-function renderProgs(){ const box=document.getElementById('progList'); box.innerHTML=''; PROGS.forEach(p=>{ const b=document.createElement('button'); b.innerHTML=`<b>${LANG==='en'?p[2]:p[1]}</b><div class="ch">${p[3].map(c=>'<span>'+c+'</span>').join('')}</div>`; b.onclick=()=>{ const sp=[...b.querySelectorAll('.ch span')]; p[3].forEach((n,i)=>setTimeout(()=>{ sp.forEach(x=>x.classList.remove('now')); sp[i].classList.add('now'); const co=CHORDS.find(c=>c.n===n); if(co){ curCat=co.cat; curChord=n; renderCats(); drawChord(); playChord(false);} if(i===p[3].length-1) setTimeout(()=>sp[i].classList.remove('now'),900); },i*1100)); }; box.appendChild(b); }); }
+function renderProgs(){ const box=document.getElementById('progList'); box.innerHTML=''; PROGS.forEach(p=>{ const b=document.createElement('button'); b.innerHTML=`<b>${LANG==='fa'?p[1]:p[2]}</b><div class="ch">${p[3].map(c=>'<span>'+c+'</span>').join('')}</div>`; b.onclick=()=>{ const sp=[...b.querySelectorAll('.ch span')]; p[3].forEach((n,i)=>setTimeout(()=>{ sp.forEach(x=>x.classList.remove('now')); sp[i].classList.add('now'); const co=CHORDS.find(c=>c.n===n); if(co){ curCat=co.cat; curChord=n; renderCats(); drawChord(); playChord(false);} if(i===p[3].length-1) setTimeout(()=>sp[i].classList.remove('now'),900); },i*1100)); }; box.appendChild(b); }); }
 renderCats(); drawChord(); renderProgs();
 
 /* ================= METRONOME ================= */
@@ -2007,7 +2044,7 @@ function pickQuiz(){ const a=[...QUIZ_BANK]; for(let i=a.length-1;i>0;i--){ cons
 let QUIZ=pickQuiz();
 let qi=0,qs=0,streak=0,best=0; const qQ=document.getElementById('quizQ'),qO=document.getElementById('quizOpts'),qS=document.getElementById('quizScore');
 const isLatin=s=>/^[A-Za-z0-9]/.test(s);
-function qText(q){ return LANG==='en'?q[2]:q[0]; } function qOpts(q){ return LANG==='en'?q[3]:q[1]; }
+function qText(q){ return LANG==='fa'?q[0]:q[2]; } function qOpts(q){ return LANG==='fa'?q[1]:q[3]; }
 function renderQ(){ document.getElementById('qProg').firstElementChild.style.width=(qi/QUIZ.length*100)+'%'; document.getElementById('qNum').textContent=T('q_of').replace('{a}',Math.min(qi+1,QUIZ.length)).replace('{b}',QUIZ.length); document.getElementById('qStreak').textContent='🔥 '+streak;
   if(qi>=QUIZ.length){ dispatchEvent(new CustomEvent('quizdone',{detail:qs})); const perfect=qs===QUIZ.length; qS.innerHTML='';
     const msg=perfect?T('q_perfect'):qs>=8?T('q_great'):qs>=5?T('q_good'):T('q_more');
@@ -2021,7 +2058,7 @@ renderQ();
 /* ================= GALLERY ================= */
 const GAL=[['Vintage Sunburst','acoustic','sunburst',0xc98a3c,'gal-acoustic.jpg','آکوستیک درِدنات · سان‌برست','Dreadnought acoustic · Sunburst'],['Candy Apple Red','electric','gloss',0xb8262b,'gal-electric-red.jpg','استرات · قرمز براق','Strat · Gloss red'],['Ocean Blue','electric','metal',0x1c4fa1,'gal-electric-blue.jpg','لس‌پال · آبی متالیک','Les Paul · Metallic blue'],['Classical Natural','classical','matte',0xd9b27a,'gal-classical.jpg','کلاسیک · چوب سدر','Classical · Cedar'],['Midnight Bass','bass','gloss',0x111111,'gal-bass.jpg','بیس پرسیژن · مشکی','Precision bass · Black'],['Arctic White','electric','gloss',0xf5f0e6,'gal-white.jpg','تله‌کستر · سفید','Telecaster · White']];
 const gal=document.getElementById('gal');
-GAL.forEach(g=>{const d=document.createElement('div'); d.className='g reveal'; d.innerHTML=`<img src="${g[4]}" alt="${g[0]}" loading="lazy"><div class="ov"><div><b>${g[0]}</b><small>${LANG==='en'?g[6]:g[5]}</small></div><em>${LANG==='en'?'Load in 3D':'بارگذاری در ۳D'}</em></div>`;
+GAL.forEach(g=>{const d=document.createElement('div'); d.className='g reveal'; d.innerHTML=`<img src="${g[4]}" alt="${g[0]}" loading="lazy"><div class="ov"><div><b>${g[0]}</b><small>${LANG==='fa'?g[5]:g[6]}</small></div><em>${LANG==='fa'?'بارگذاری در ۳D':'Load in 3D'}</em></div>`;
   d.onclick=()=>{ setActive('#typeBtns','t',g[1]); currentColor=g[3]; buildGuitar(g[1]); setActive('#finishBtns','f',g[2]); applyFinish(g[2]); scrollTo({top:0,behavior:'smooth'}); }; gal.appendChild(d);});
 
 /* ================= 3D TILT CARDS ================= */
