@@ -17,13 +17,14 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="author" content="Amir Mohammad Fallah">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="theme-color" content="#07101e">
 <link rel="canonical" href="https://forstburn.github.io/Guitar-3D/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="modulepreload" href="three.module.js">
 <link rel="preload" as="font" type="font/woff2" href="fonts/Estedad.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
 <link rel="preload" as="image" href="logo-mark.png">
+<link rel="preload" as="image" href="bg-music-dark.svg" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guitar 3D">
 <meta property="og:title" content="Guitar 3D | Interactive guitars in 3D">
@@ -983,6 +984,34 @@
   html[dir="ltr"] .part-list button{text-align:left}html[dir="ltr"] .chord-box .d h4{text-align:left}
   html[dir="ltr"] .umenu{left:auto;right:12px}
   @media(max-width:900px){section{min-height:calc(100svh - 62px);padding-top:92px}html[dir="ltr"] .hero-text{left:5%;right:5%;text-align:center}}
+  /* Music stage 2026 refresh */
+  body{background:#07101e;color:var(--text);font-family:var(--en-font)}
+  body::after{background:#07101e url('bg-music-dark.svg') center center / cover fixed no-repeat;opacity:1}
+  body::before{background:linear-gradient(180deg,rgba(5,10,20,.48),rgba(7,12,24,.34) 48%,rgba(9,12,24,.62));}
+  #hero{background:linear-gradient(105deg,rgba(5,10,20,.62),rgba(7,12,24,.12) 56%,rgba(7,12,24,.4)),radial-gradient(ellipse at 50% 80%,rgba(32,178,190,.18),transparent 55%);}
+  #hero::before{background:radial-gradient(ellipse at 52% 54%,transparent 24%,rgba(5,10,20,.36) 100%)}
+  .stage-glow{background:radial-gradient(ellipse at 50% 78%,rgba(52,220,216,.18),transparent 56%)}
+  .hero-text{background:linear-gradient(145deg,rgba(10,18,34,.76),rgba(11,17,31,.54));border-color:rgba(185,205,255,.2)}
+  .hero-text h1{font-size:clamp(42px,5.2vw,72px);letter-spacing:-2.2px}
+  .hero-text p{max-width:45ch}
+  nav{width:min(1320px,calc(100% - 32px));top:14px;padding:8px 18px;background:rgba(249,251,255,.94);border:1px solid rgba(255,255,255,.64);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+  nav ul#navList{background:rgba(29,43,65,.06);}
+  .mega{left:auto;right:clamp(16px,calc((100vw - 1320px)/2 + 18px),320px);top:82px;width:min(620px,calc(100vw - 32px));max-width:620px;max-height:min(62vh,500px);overflow:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:12px;background:rgba(11,18,32,.97);border:1px solid rgba(195,215,255,.16);box-shadow:0 28px 80px rgba(0,0,0,.42);}
+  .mega a{min-height:50px;padding:8px 10px;color:#edf2ff;border-radius:13px;font-size:13px;}
+  .mega a i{width:32px;height:32px;background:linear-gradient(135deg,rgba(78,215,212,.18),rgba(153,125,255,.24));}
+  .mega a:hover,.mega a.active{background:rgba(83,211,213,.12);border-color:rgba(100,224,220,.22);color:#fff;transform:none}
+  .mega a.active i{background:linear-gradient(135deg,#27bdbf,#7866f6);}
+  .langMenu{background:rgba(12,18,32,.97);border-color:rgba(195,215,255,.16);}
+  .langMenu button{color:#eef2ff}.langMenu button:hover,.langMenu button.active{background:rgba(83,211,213,.12);color:#fff}
+  body:not([data-view="hero"]) .dock,body:not([data-view="hero"]) .nextSec{display:none!important}
+  main>section:nth-of-type(even){background:linear-gradient(150deg,rgba(243,248,255,.92),rgba(231,237,249,.91));box-shadow:0 32px 90px rgba(0,0,0,.2);border-color:rgba(255,255,255,.5)}
+  main>section:nth-of-type(odd){background:rgba(247,249,253,.94);border:1px solid rgba(255,255,255,.62);border-radius:34px;box-shadow:0 24px 70px rgba(0,0,0,.16);}
+  .quiz,.chord-box,.metro,.lb-wrap,.pollbox,.soon-wrap{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,246,252,.9));}
+  .card,.part-info,.part-diagram,.mic-tuner,.prog,.lb-wrap{box-shadow:0 16px 42px rgba(24,36,64,.1);}
+  .dock{display:none!important}
+  footer{background:rgba(7,13,24,.96);color:#bfcce0}
+  .fcredit b{color:#f3f6ff}
+  @media(max-width:740px){nav{width:calc(100% - 16px);top:8px;padding:6px 9px}.mega{top:68px;right:10px;width:calc(100vw - 20px);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));max-height:70vh}.hero-text{left:5%;right:5%;text-align:center}.hero-text h1{font-size:clamp(34px,10vw,48px);letter-spacing:-1px}main>section:nth-of-type(n){width:calc(100% - 16px);margin:14px auto;border-radius:24px;padding:88px 5% 54px}}
 </style>
 </head>
 <body data-view="hero">
@@ -1017,10 +1046,10 @@
 </script>
 
 <header>
-<nav aria-label="منوی اصلی">
+<nav aria-label="Main navigation">
   <a class="logo" href="#hero" aria-label="Guitar 3D"><img class="lg" src="logo-mark.png" alt="Guitar 3D" width="46" height="46" decoding="async"><span class="lt"><b>GUITAR-3D</b><i>Guitars &amp; Instruments</i></span></a>
   <div class="navR"><div class="authbar" id="authbar"></div>
-  <button class="menuBtn" id="menuBtn" aria-label="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i="menu">بخش‌ها</span></button>
+  <button class="menuBtn" id="menuBtn" aria-label="menu" aria-controls="mega" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i="menu">بخش‌ها</span></button>
   <div class="langWrap"><button class="langBtn" id="langBtn" aria-label="language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b id="langCur">FA</b></button>
     <div class="langMenu" id="langMenu"><button data-lang="en">🇬🇧 English</button><button data-lang="fa">🇮🇷 فارسی</button><button data-lang="de">🇩🇪 Deutsch</button><button data-lang="es">🇪🇸 Español</button><button data-lang="fr">🇫🇷 Français</button></div></div></div>
   <div class="umenu" id="umenu"></div>
@@ -1038,7 +1067,7 @@
     <li><a href="#faq" data-i="s10">سؤالات</a></li>
   </ul>
 </nav>
-<div class="mega" id="mega"></div>
+<div class="mega" id="mega" role="navigation" aria-label="Site sections"></div>
 <div class="dock" id="dock" role="navigation" aria-label="بخش‌ها"></div>
 <div class="pbar" id="pbar"></div>
 </header>
@@ -1453,7 +1482,7 @@ function LVL(v){ return ({'مبتدی':T('lv_b'),'متوسط':T('lv_i'),'پیش�
 Object.assign(I18N_EN,{s140:'Feedback'});Object.assign(I18N_FA,{s140:'بازخورد'});Object.assign(I18N_DE,{s140:'Feedback'});Object.assign(I18N_ES,{s140:'Opinión'});Object.assign(I18N_FR,{s140:'Avis'});
 const NAV_ITEMS=[['#hero','🎸','s0'],['#types','🎼','s1'],['#parts','🔧','s2'],['#history','📜','s3'],['#tuner','🎚️','s4'],['#chords','🎵','s5'],['#metro','⏱️','s6'],['#quiz','🧠','s7'],['#leaders','🏆','s8'],['#gallery','🖼️','s99'],['#prizes','🎁','s9'],['#poll','💬','s140'],['#faq','❓','s10']];
 const ROUTES=new Set(['hero','types','parts','history','tuner','chords','metro','quiz','leaders','gallery','prizes','faq','poll']);
-function syncRoute(){const id=location.hash.slice(1)||'hero',view=ROUTES.has(id)?id:'hero';document.body.dataset.view=view;document.querySelectorAll('#mega a,#dock a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));window.scrollTo({top:0,behavior:'smooth'});}
+function syncRoute(){const id=location.hash.slice(1)||'hero',view=ROUTES.has(id)?id:'hero';document.body.dataset.view=view;document.getElementById('mega')?.classList.remove('open');document.getElementById('menuBtn')?.setAttribute('aria-expanded','false');document.querySelectorAll('#mega a,#dock a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+view));window.scrollTo({top:0,behavior:'smooth'});}
 window.addEventListener('hashchange',syncRoute);
 function applyLang(){ document.documentElement.lang=LANG; document.documentElement.dir=LANG==='fa'?'rtl':'ltr'; document.title=T('title'); document.getElementById('langCur').textContent=LANG.toUpperCase(); document.querySelectorAll('.langMenu button').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
   document.querySelectorAll('[data-i]').forEach(el=>{ const v=T(el.dataset.i); if(el.innerHTML!==v) el.innerHTML=v; });
@@ -1474,8 +1503,9 @@ function applyLang(){ document.documentElement.lang=LANG; document.documentEleme
   const mb=document.getElementById('metroBtn'); if(mb&&typeof metroOn!=='undefined') mb.textContent=metroOn?T('stop'):T('s75'); }
 document.getElementById('langBtn').onclick=e=>{ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('open'); };
 document.querySelectorAll('.langMenu button').forEach(b=>b.onclick=()=>{ LANG=b.dataset.lang; localStorage.setItem('g3d_lang',LANG); document.getElementById('langMenu').classList.remove('open'); applyLang(); });
-document.getElementById('menuBtn').onclick=e=>{ e.stopPropagation(); document.getElementById('mega').classList.toggle('open'); };
-document.addEventListener('click',e=>{ if(!e.target.closest('#mega,#menuBtn')) document.getElementById('mega').classList.remove('open'); if(!e.target.closest('#langMenu,#langBtn')) document.getElementById('langMenu').classList.remove('open'); });
+document.getElementById('menuBtn').onclick=e=>{ e.stopPropagation(); const menu=document.getElementById('mega'),open=!menu.classList.contains('open'); menu.classList.toggle('open',open); e.currentTarget.setAttribute('aria-expanded',String(open)); };
+document.addEventListener('click',e=>{ if(!e.target.closest('#mega,#menuBtn')){document.getElementById('mega').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');} if(!e.target.closest('#langMenu,#langBtn')) document.getElementById('langMenu').classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('mega').classList.remove('open'); document.getElementById('menuBtn').setAttribute('aria-expanded','false'); document.getElementById('langMenu').classList.remove('open'); } });
 document.documentElement.lang=LANG; document.documentElement.dir=LANG==='fa'?'rtl':'ltr';
 syncRoute();
 
